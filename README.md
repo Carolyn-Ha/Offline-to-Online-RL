@@ -64,10 +64,3 @@ Original CORL repository:
 https://github.com/corl-team/CORL
 
 The upstream README and license are preserved.
-
-## AI Disclosure
-
-ChatGPT was used to assist with experimental design,
-implementation, debugging, mathematical formulation,
-statistical analysis, visualization, and manuscript preparation.
-The author executed the experiments and reviewed the results.
