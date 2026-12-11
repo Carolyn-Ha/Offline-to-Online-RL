@@ -1,0 +1,45 @@
+{
+  "smoke": true,
+  "stage": 500,
+  "methods": [
+    "no_kl",
+    "fixed",
+    "support",
+    "advantage"
+  ],
+  "horizons": [
+    1,
+    5
+  ],
+  "start_batches": [
+    0,
+    4
+  ],
+  "lambda": 0.1,
+  "validation_seeds": [
+    75000,
+    75001,
+    75002,
+    75003
+  ],
+  "test_seeds": [
+    76000,
+    76001,
+    76002,
+    76003
+  ],
+  "episode_count": 128,
+  "block_count": 16,
+  "update_count": 40,
+  "one_step_reproduction_passed": true,
+  "optimizer_restored": true,
+  "critics_frozen": true,
+  "teacher_frozen": true,
+  "matched_training_sequences": true,
+  "advantage_weights_recomputed": true,
+  "stored_batches_reused": true,
+  "new_training_interactions": 0,
+  "independent_training_seed": false,
+  "source_sha256": "27e99abf1a7e4698d96457c6014ce0d7bb650820c595f0b5f8b207e1ac021071",
+  "checkpoint_sha256": "0fa9d87d4c85a09b29c95fad958872572d86ead51df30cdc7324c0e2563a0ee3"
+}

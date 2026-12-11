@@ -1,0 +1,92 @@
+% Suggested figure environments; adjust paths and labels to the final manuscript.
+% Requires \usepackage{graphicx}; e.g. \graphicspath{{report_figures_final/}}
+% Main text — insert in the order relevant to your narrative.
+\begin{figure}[t]
+\centering\includegraphics[width=\linewidth]{main01_familiarity_online.pdf}
+\caption{Familiarity discrimination does not imply better online guidance. (A) Held-out synthetic action-perturbation ROC-AUC from the original estimator audit; perturbations are not verified OOD labels and estimator training resources differ. (B) Mean time-normalized 10k return-AUC for three CVAE guidance arms across three shared training seeds (P1.4). The constant control is reference-trajectory calibrated, not realized-gradient matched. Adaptive CVAE loses to its shuffled counterpart in all three seeds. Aggregate means only; seed-level variability is not shown.}
+\label{fig:cvae_followup}
+\end{figure}
+
+\begin{figure}[t]
+\centering\includegraphics[width=\linewidth]{main03_critic_rollout_mismatch.pdf}
+\caption{Independent rollout utility and learned-critic ranking disagreement. (A) Teacher first-action utility in the checkpoint-1000, elapsed-step-240 subgroup, under stochastic continuation with eight and 40 paired draws and in the new-evaluation-episode replication using the original counterfactual protocol. Recorded pointwise bootstrap intervals are shown; continuation protocols differ. (B) Critic--rollout Spearman correlations across checkpoints in the 250-step deterministic audit, with the 40-draw subgroup estimate and its interval shown separately. These diagnostics are conditional on the evaluated student policies.}
+\label{fig:critic_rollout}
+\end{figure}
+
+\begin{figure}[t]
+\centering\includegraphics[width=\linewidth]{main02_strength_matched_forest.pdf}
+\caption{Realized-strength-matched actor-update outcomes in Hopper (P3.5-C-C3). Paired differences in normalized environment return are averaged equally across three checkpoints, five starting batches, and four update horizons, separately for 16 validation and 16 test evaluation seeds. Pointwise 95\% bootstrap intervals resample evaluation seeds while holding checkpoints and replay sequences fixed. Adaptive and shuffled regularizers match the fixed trajectory's per-update raw regularizer gradient norm; this does not match Adam-preconditioned displacement or constitute independent training replication.}
+\label{fig:strength_matched}
+\end{figure}
+
+\begin{figure}[t]
+\centering\includegraphics[width=\linewidth]{main04_opportunity_information.pdf}
+\caption{Feasible allocation opportunity and information quality in distinct inventory designs. (A) Equal-weight means across ten selected M5 series in the original matched-budget experiment (uniform gate probability 0.5, switching persistence 0.9). (B) Mean savings across the persistence--budget grid of P4.1 at four ordered observation-error levels, beginning with perfect observation. The panels summarize different designs; they are not a paired estimate.}
+\label{fig:opportunity_information}
+\end{figure}
+
+\begin{figure}[t]
+\centering\includegraphics[width=\linewidth]{main05_certification_bottleneck.pdf}
+\caption{Finite-sample certification limits realized decision value. (A) Retrospective decomposition of loss in percentage points from the unrestricted finite-candidate benchmark to joint-certified empirical allocation (P4.7-F3-C). Budget certification accounts for 83.84\% of the remaining loss at 2,048 validation trajectories. (B) Feasible candidate oracle and selected joint-certified savings under utility corruption at 2,048 validation trajectories in P4.7-F3-D. Oracle information is diagnostic. Noise-related differences are descriptive and do not imply that noise improves utility. Correct and numerically equivalent assumed utility are not counted as separate conditions in this panel.}
+\label{fig:cert_bottleneck}
+\end{figure}
+
+\begin{figure}[t]
+\centering\includegraphics[width=\linewidth]{main06_slack_aware_certification.pdf}
+\caption{Slack-aware trajectory-level policy mixtures recover decision opportunity under finite-sample certification (P4.7-F3-E, correct utility, empirical calibration). (A) Exact-model savings and the retrospective feasible mixture oracle; (B) uniform fallback frequency; (C) paired saving improvement over a discrete selector using the same confidence bounds. Each sample size summarizes 24 scenarios with three replicates per scenario. Intervals are pointwise 95\% scenario-block bootstrap sensitivity intervals. Expected budget tolerance remains 1\%; observed failures across the full grid are reported separately.}
+\label{fig:slack_mixture}
+\end{figure}
+
+% Appendix figures.
+\begin{figure}[p]
+\centering\includegraphics[width=\linewidth]{app01_hopper_checkpoint_horizon.pdf}
+\caption{Held-out strength-matched paired return gains for every checkpoint and actor-update horizon (P3.5-C-C3). All panels use the same symmetric color scale; displayed values are means, not significance indicators.}
+\label{fig:horizon_heatmaps}
+\end{figure}
+\begin{figure}[p]
+\centering\includegraphics[width=\linewidth]{app02_temporal_schedule.pdf}
+\caption{Temporal guidance sensitivity (P3.4-B). Mean 10k return-AUC across three training seeds and cumulative realized regularization penalties for four schedules with identical nominal cumulative coefficient 100. Matching nominal coefficients does not match realized strength.}
+\label{fig:temporal_schedules}
+\end{figure}
+\begin{figure}[p]
+\centering\includegraphics[width=.72\linewidth]{app03_warmup_interaction.pdf}
+\caption{Seed-specific replay warm-up by fixed-KL interaction in time-normalized 10k return-AUC (P2.6-C). Interactions have opposite signs; the two-seed experiment does not establish a generally positive interaction.}
+\label{fig:warmup}
+\end{figure}
+\begin{figure}[p]
+\centering\includegraphics[width=\linewidth]{app04_inventory_robustness.pdf}
+\caption{Sensitivity of exact inventory mechanisms. (A) Mean additional history-conditioned savings for informative persistent regimes across ten selected SKUs (P4.5-A); (B) mean savings under immediate replenishment, one-period delay with original policies, and delay-adjusted base-stock policies (P4.4-A/B). The latter comparison may involve slightly different usage budgets; it is not an isolated causal lead-time effect.}
+\label{fig:inventory_robust}
+\end{figure}
+\begin{figure}[p]
+\centering\includegraphics[width=\linewidth]{app05_calibration_sample_efficiency.pdf}
+\caption{Sample efficiency of two distinct procedures. (A) True relative budget MAE across nonzero candidate strengths under nominal versus empirical calibration (P4.7-F2-B); (B) recovered finite-grid oracle savings at two recorded sample sizes for paired common random numbers versus independent outcome-validation sampling (P4.7-C2, oracle budget calibration).}
+\label{fig:calibration}
+\end{figure}
+\begin{figure}[p]
+\centering\includegraphics[width=\linewidth]{app06_slack_robustness_forest.pdf}
+\caption{Slack-mixture improvement over matched discrete selection across distinct utility conditions, calibration families, and validation sizes (P4.7-F3-E). Pointwise scenario-block bootstrap intervals, without multiplicity adjustment. The numerically equivalent assumed-utility control is omitted from this visualization, not from the experiment.}
+\label{fig:slack_robustness}
+\end{figure}
+\begin{figure}[p]
+\centering\includegraphics[width=\linewidth]{app07_safety_failures.pdf}
+\caption{Observed true expected-budget violations in P4.7-F3-E. Two shared scenario--mode configurations generate six method records: the original joint, matched discrete and mixture selectors all adopt the same full candidate in each configuration. The tolerance is 1\%. No true harmful selection was observed. These counts do not imply finite-sample safety guarantees or statistical safety equivalence.}
+\label{fig:safety_failures}
+\end{figure}
+\begin{figure}[p]
+\centering\includegraphics[width=.8\linewidth]{app08_outcome_selection_granularity.pdf}
+\caption{Held-out return gain over fixed guidance from validation-based stage-level and batch-level selection (P3.5-B3). Greater selection granularity does not necessarily improve generalization to new rollout seeds. These comparisons reuse the same source training batches.}
+\label{fig:selection_granularity}
+\end{figure}
+\begin{figure}[p]
+\centering\includegraphics[width=\linewidth]{app09_utility_misspecification.pdf}
+\caption{Utility misspecification and selectivity. (A) Signed utility-induced candidate loss and certification/selection gap in P4.7-F3-D (empirical calibration, 2,048 validation trajectories). (B) Correct and reversed utility at allocation strength beta=16 in P4.6-C, a separate exact-calibration stress test.}
+\label{fig:utility_misspec}
+\end{figure}
+\begin{figure}[p]
+\centering\includegraphics[width=.8\linewidth]{app10_strength_matching_audit.pdf}
+\caption{Maximum relative regularizer gradient-norm matching error by checkpoint (P3.5-C-C2). The full-run tolerance is $10^{-4}$, set before the full runs; the stricter smoke tolerance $10^{-5}$ is shown for reference. All full-run matched updates pass the full-run tolerance.}
+\label{fig:matching_audit}
+\end{figure}
+% Cluster-only: app11_utility_loss_scenario_bootstrap.pdf. Insert only after running and inspecting its results.
+% Suggested caption: Paired scenario-block bootstrap sensitivity intervals for feasible-candidate and joint-certified performance losses relative to correct utility in P4.7-F3-D, empirical calibration, 2048 validation trajectories. Fixed synthetic grid, pointwise intervals, not a population-level confidence guarantee.

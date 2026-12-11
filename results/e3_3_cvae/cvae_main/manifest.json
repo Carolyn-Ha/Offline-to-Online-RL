@@ -1,0 +1,30 @@
+{
+  "cmd": "train",
+  "name": "cvae_main",
+  "device": "cuda",
+  "threads": 2,
+  "seed": 42,
+  "epochs": 20,
+  "train_n": 200000,
+  "dev_n": 10000,
+  "test_n": 5000,
+  "knn_n": 12000,
+  "latent": 8,
+  "batch": 512,
+  "state_dim": 11,
+  "action_dim": 3,
+  "likelihood_sigma": 0.2,
+  "torch_version": "1.11.0+cu113",
+  "seconds": 24.71248722076416,
+  "episode_counts": [
+    1749,
+    218,
+    220
+  ],
+  "transition_counts": [
+    800119,
+    99424,
+    100457
+  ],
+  "source_sha256": "485732787a16f674eb4b824483a03d70c86069df163f48ff77880dfa7e1b7c55"
+}

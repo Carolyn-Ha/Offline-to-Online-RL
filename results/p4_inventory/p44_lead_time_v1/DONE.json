@@ -1,0 +1,14 @@
+{
+  "rows": 90,
+  "lead_times": [
+    0,
+    1
+  ],
+  "teacher_level": 8,
+  "student_level": 10,
+  "evaluation": "exact",
+  "e49_reproduction": true,
+  "p41_reproduction": true,
+  "budget_matching": true,
+  "lp_bounds": true
+}

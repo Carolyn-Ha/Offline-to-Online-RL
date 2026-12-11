@@ -1,0 +1,19 @@
+{
+  "smoke": false,
+  "scenarios": 24,
+  "replicates": 3,
+  "sample_sizes": [
+    32,
+    128,
+    512
+  ],
+  "test_episodes": 512,
+  "candidate_evaluations": 1512,
+  "nominal_f1_reproduced": true,
+  "independent_test_seeds": true,
+  "empirical_calibration": true,
+  "exact_evaluation_after_calibration": true,
+  "utility_held_correct": true,
+  "independent_sku_validation": false,
+  "true_budget_matching_guaranteed": false
+}

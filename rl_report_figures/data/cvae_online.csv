@@ -1,0 +1,4 @@
+method,auc
+CVAE adaptive,52.326
+CVAE shuffled,59.06
+Reference-calibrated fixed,57.267

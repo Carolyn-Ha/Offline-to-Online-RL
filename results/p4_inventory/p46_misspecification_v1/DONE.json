@@ -1,0 +1,9 @@
+{
+  "rows": 24,
+  "history_length": 4,
+  "utility_model": "true",
+  "posterior_model": "potentially misspecified",
+  "p42_reproduction": true,
+  "inventory_only_reproduction": true,
+  "budget_matching": true
+}

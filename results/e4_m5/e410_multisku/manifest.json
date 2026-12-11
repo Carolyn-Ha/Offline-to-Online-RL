@@ -1,0 +1,23 @@
+{
+  "n_sku": 10,
+  "sku_ids": [
+    "FOODS_3_570_TX_1_evaluation",
+    "FOODS_1_170_TX_3_evaluation",
+    "FOODS_3_300_WI_2_evaluation",
+    "FOODS_2_013_TX_1_evaluation",
+    "FOODS_3_389_WI_1_evaluation",
+    "FOODS_3_455_CA_4_evaluation",
+    "FOODS_3_178_TX_2_evaluation",
+    "FOODS_3_695_WI_2_evaluation",
+    "FOODS_3_589_WI_3_evaluation",
+    "FOODS_3_054_CA_3_evaluation"
+  ],
+  "selection": "training-only top candidates",
+  "student_offset": 2,
+  "demand_scales": [
+    0.75,
+    1.5
+  ],
+  "persistence": 0.9,
+  "fixed_probability": 0.5
+}

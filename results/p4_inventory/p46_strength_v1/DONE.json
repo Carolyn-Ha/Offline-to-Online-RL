@@ -1,0 +1,18 @@
+{
+  "rows": 210,
+  "beta_grid": [
+    0,
+    0.5,
+    1,
+    2,
+    4,
+    8,
+    16
+  ],
+  "uniform_reproduction": true,
+  "p46a_reproduction": true,
+  "p46b_reproduction": true,
+  "budget_matching": true,
+  "max_matching_error": 5.0959236830294685e-14,
+  "tuning": "exploratory evaluation grid"
+}

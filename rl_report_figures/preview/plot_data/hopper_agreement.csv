@@ -1,0 +1,7 @@
+method,reference,validation_gain,test_gain,direction_agreement
+advantage_matched,advantage_shuffled_matched,-0.604913,-0.74094,0.583333
+advantage_matched,fixed,-0.235716,-1.477349,0.75
+advantage_matched,support_matched,0.800657,0.178328,0.416667
+fixed,no_kl,7.676211,7.462022,1.0
+support_matched,fixed,-1.036374,-1.655677,0.666667
+support_matched,support_shuffled_matched,-0.902005,-1.00934,0.833333

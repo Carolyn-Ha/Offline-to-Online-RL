@@ -1,0 +1,7 @@
+family,n_validation,false_budget_certifications,false_joint_certifications
+empirical,128,0,0
+empirical,512,0,0
+empirical,2048,0,0
+nominal,128,0,0
+nominal,512,0,0
+nominal,2048,1,0

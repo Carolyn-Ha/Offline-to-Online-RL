@@ -1,0 +1,26 @@
+{
+  "rows": 24,
+  "posterior_model": "correct",
+  "utility_model": "potentially misspecified",
+  "profiles": {
+    "correct": [
+      0.75,
+      1.5
+    ],
+    "compressed": [
+      0.9,
+      1.1
+    ],
+    "regime_blind": [
+      1.0,
+      1.0
+    ],
+    "reversed": [
+      1.5,
+      0.75
+    ]
+  },
+  "p42_reproduction": true,
+  "lp_bound_check": true,
+  "budget_matching": true
+}

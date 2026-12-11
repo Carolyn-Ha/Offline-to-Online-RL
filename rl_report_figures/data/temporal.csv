@@ -1,0 +1,7 @@
+method,auc,nominal_budget,penalty,gradient_norm_sum
+Zero,32.136,,,
+Early,36.852,100.0,38.236,3458.125
+Middle,44.837,100.0,59.76,3446.239
+Delayed,45.48,100.0,87.181,3531.661
+Low Fixed,37.424,100.0,270.581,6049.388
+Always,64.174,,,

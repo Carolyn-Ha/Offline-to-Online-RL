@@ -146,3 +146,43 @@ dmypy.json
 .yaml
 wandb
 #assets/
+# Research-specific exclusions
+wandb/
+__pycache__/
+*.pyc
+.ipynb_checkpoints/
+.env
+.env.*
+.netrc
+*.pem
+*.key
+
+# Raw datasets and large model artifacts
+/data/m5/
+*.pt
+*.pth
+*.ckpt
+*.pkl
+*.pickle
+*.npy
+*.npz
+*.h5
+*.hdf5
+
+# Local archives and runtime logs
+/archives/
+/research_archives/
+/logs/
+*.zip
+*.tar
+*.tar.gz
+*.log
+*.err
+*.out
+
+# Local development settings
+.vscode/
+.venv/
+.DS_Store
+Thumbs.db
+

@@ -1,0 +1,161 @@
+{
+  "mode": "cluster CSV plus logged aggregates",
+  "inputs": {
+    "estimator_roc": {
+      "path": "/home/sds6190_jh3563/CORL/rl_report_figures/data/estimator_roc.csv",
+      "source": "supplied logged summary (rounded where printed)",
+      "sha256": "fc12cb0264d5b3080c3c03d7af9a0c0cfc61153e8bfacb34f57529e7b3ba7dfd",
+      "rows": 4
+    },
+    "cvae_online": {
+      "path": "/home/sds6190_jh3563/CORL/rl_report_figures/data/cvae_online.csv",
+      "source": "supplied logged summary (rounded where printed)",
+      "sha256": "cacbd06e6a6068ee6f9dc0e3bcd5dd433d74a7db2296be4ae9a47e61d4e4e819",
+      "rows": 3
+    },
+    "hopper_overall": {
+      "path": "/home/sds6190_jh3563/CORL/results/p35_outcome/p35_c_c3_statistical_analysis_20261210_194442/overall_bootstrap.csv",
+      "source": "Bouchet analysis CSV",
+      "sha256": "85f3b4f80436c5a73001601efcc4c628f81309b898e36075a1288a1573dbd031",
+      "rows": 12
+    },
+    "critic_subgroup": {
+      "path": "/home/sds6190_jh3563/CORL/rl_report_figures/data/critic_subgroup.csv",
+      "source": "supplied logged summary (rounded where printed)",
+      "sha256": "242b3a27a24343348fce5523b1a1d4641f5c7ede7f70bc7d625ddee878947d94",
+      "rows": 3
+    },
+    "critic_stage": {
+      "path": "/home/sds6190_jh3563/CORL/rl_report_figures/data/critic_stage.csv",
+      "source": "supplied logged summary (rounded where printed)",
+      "sha256": "b597de7440f13c99f86ed2c8ef12dedabb9a6d320fe681b7d42c6a911a904ed5",
+      "rows": 3
+    },
+    "opportunity": {
+      "path": "/home/sds6190_jh3563/CORL/rl_report_figures/data/opportunity.csv",
+      "source": "supplied logged summary (rounded where printed)",
+      "sha256": "24d627c38768989d95144896e4390ac676651f9cc6c571fcfe4a7d89fff64da3",
+      "rows": 3
+    },
+    "information": {
+      "path": "/home/sds6190_jh3563/CORL/rl_report_figures/data/information.csv",
+      "source": "supplied logged summary (rounded where printed)",
+      "sha256": "47a99a65bf1207f477016039321b0acaf81cf015534c2952dc157383384d2708",
+      "rows": 4
+    },
+    "certification_loss": {
+      "path": "/home/sds6190_jh3563/CORL/rl_report_figures/data/certification_loss.csv",
+      "source": "supplied logged summary (rounded where printed)",
+      "sha256": "eb770e009f1b11ffb5b4dc78d556a3ccbece1bece6b5ca11e7357fe7fe510571",
+      "rows": 3
+    },
+    "utility_robustness": {
+      "path": "/home/sds6190_jh3563/CORL/results/p4_inventory/p47_f3d_analysis_20261210_130807/robustness_summary.csv",
+      "source": "Bouchet analysis CSV",
+      "sha256": "f89ee8482bed4ecfedb67fc570de5e24b8e3be5f68f045f6b04ae55d89ba715f",
+      "rows": 30
+    },
+    "slack_performance": {
+      "path": "/home/sds6190_jh3563/CORL/results/p4_inventory/p47_f3e_analysis_20261210_194845/performance_summary.csv",
+      "source": "Bouchet analysis CSV",
+      "sha256": "855f38bba5955b6cb65cd70285ff592c87ab3d161e1a0b3b3202574c3e3da1e3",
+      "rows": 120
+    },
+    "slack_bootstrap": {
+      "path": "/home/sds6190_jh3563/CORL/results/p4_inventory/p47_f3e_analysis_20261210_194845/paired_bootstrap.csv",
+      "source": "Bouchet analysis CSV",
+      "sha256": "431200ef97ceefe4b5f6345ea13505bb448a95c1d0fba154e13a12769363a153",
+      "rows": 60
+    },
+    "hopper_test_cells": {
+      "path": "/home/sds6190_jh3563/CORL/results/p35_outcome/p35_c_c3_statistical_analysis_20261210_194442/conditional_bootstrap.csv",
+      "source": "Bouchet analysis CSV",
+      "sha256": "4bde7322175b0b1f0ba5dfa142b9c9d461fd95a509541abef8845f46d6fc0276",
+      "rows": 144
+    },
+    "temporal": {
+      "path": "/home/sds6190_jh3563/CORL/rl_report_figures/data/temporal.csv",
+      "source": "supplied logged summary (rounded where printed)",
+      "sha256": "8abba14409ed872078b414f0c78ea639801a1a82d4a86b0c2dfd7c232e51c962",
+      "rows": 6
+    },
+    "warmup": {
+      "path": "/home/sds6190_jh3563/CORL/rl_report_figures/data/warmup.csv",
+      "source": "supplied logged summary (rounded where printed)",
+      "sha256": "b7c363afb050f7961ba218f0ac7688c1638cd9119b6ee4a3ce7bf4fca08e4e02",
+      "rows": 2
+    },
+    "history": {
+      "path": "/home/sds6190_jh3563/CORL/rl_report_figures/data/history.csv",
+      "source": "supplied logged summary (rounded where printed)",
+      "sha256": "f166b77aabdb22df5defe9f763de9c60410af05e372535dd9625f67a9eb3a666",
+      "rows": 2
+    },
+    "lead_time": {
+      "path": "/home/sds6190_jh3563/CORL/rl_report_figures/data/lead_time.csv",
+      "source": "supplied logged summary (rounded where printed)",
+      "sha256": "6f538eaef62be1cb919ed43990c4d902e0b7f6fba13ae683987628d14997961d",
+      "rows": 3
+    },
+    "budget_calibration": {
+      "path": "/home/sds6190_jh3563/CORL/rl_report_figures/data/budget_calibration.csv",
+      "source": "supplied logged summary (rounded where printed)",
+      "sha256": "0b5969ef3c82dd1e6eb46df924e8bade9053de315960726c6241a598bafbd9bf",
+      "rows": 3
+    },
+    "paired_sampling": {
+      "path": "/home/sds6190_jh3563/CORL/rl_report_figures/data/paired_sampling.csv",
+      "source": "supplied logged summary (rounded where printed)",
+      "sha256": "68ccd0831646f4ef55719f1dd59b60bca0fa27e73bd26df29a65613bab078526",
+      "rows": 2
+    },
+    "slack_failures": {
+      "path": "/home/sds6190_jh3563/CORL/results/p4_inventory/p47_f3e_analysis_20261210_194845/observed_failures.csv",
+      "source": "Bouchet analysis CSV",
+      "sha256": "7ae322be93b04c3dcc3524b69a6071d51b9dd72697b0e2f7b9dbe158024b9519",
+      "rows": 6
+    },
+    "selection_granularity": {
+      "path": "/home/sds6190_jh3563/CORL/rl_report_figures/data/selection_granularity.csv",
+      "source": "supplied logged summary (rounded where printed)",
+      "sha256": "14cd319daba02b2518c8f68c5240e2a02f4e0aafc5c6b14bb3b49adb700ab169",
+      "rows": 3
+    },
+    "selectivity_stress": {
+      "path": "/home/sds6190_jh3563/CORL/rl_report_figures/data/selectivity_stress.csv",
+      "source": "supplied logged summary (rounded where printed)",
+      "sha256": "6cbfb54203ffff63a7698e80028bc18ef5770be45121a195e1a504964326ecd8",
+      "rows": 2
+    },
+    "hopper_audit": {
+      "path": "/home/sds6190_jh3563/CORL/results/p35_outcome/p35_c_c3_statistical_analysis_20261210_194442/completion_audit.csv",
+      "source": "Bouchet analysis CSV",
+      "sha256": "117afafad2c33fa3886c10b8f70031f66dffd8502ccab5a7f78a9a2bf9fffa2f",
+      "rows": 3
+    },
+    "utility_loss_bootstrap": {
+      "path": "/home/sds6190_jh3563/CORL/results/p4_inventory/p47_f3d_analysis_20261210_130807/paired_loss_decomposition.csv",
+      "source": "new descriptive scenario-block bootstrap from Bouchet F3-D paired loss table",
+      "sha256": "410c51479957515ee7dae07b579df8595bc1b21ed1ba9d92b8d33626632fe9af",
+      "replicates": 20000
+    },
+    "hopper_agreement": {
+      "path": "/home/sds6190_jh3563/CORL/results/p35_outcome/p35_c_c3_statistical_analysis_20261210_194442/split_consistency.csv",
+      "source": "Bouchet analysis CSV",
+      "sha256": "3c6896eef89bd8eb417e3e3770bb8245bd8ce3c8c558b620d3d68ab2f35f676a",
+      "rows": 6
+    },
+    "utility_signal": {
+      "path": "/home/sds6190_jh3563/CORL/results/p4_inventory/p47_f3d_analysis_20261210_130807/signal_summary.csv",
+      "source": "Bouchet analysis CSV",
+      "sha256": "2030a212e7cd7576d2d55522511ef0c625fa2b7056acf98bafb23f9b7356acc0",
+      "rows": 5
+    },
+    "slack_signal": {
+      "path": "/home/sds6190_jh3563/CORL/results/p4_inventory/p47_f3e_analysis_20261210_194845/signal_summary.csv",
+      "source": "Bouchet analysis CSV",
+      "sha256": "c0cf3486ed5aeb0801a9ed900547547ff5933fa537f90646fb558ab625ef6eb6",
+      "rows": 5
+    }
+  }
+}

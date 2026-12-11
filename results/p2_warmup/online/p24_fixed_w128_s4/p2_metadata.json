@@ -1,0 +1,11 @@
+{
+  "warmup": 128,
+  "interaction_budget": 200,
+  "expected_updates": 72,
+  "arm": "fixed",
+  "seed": 4,
+  "core_sha256": "c0f1494b0dcb0ce9da19b1e4ec651c5dc65edb61728d2193d772fc54a5849be8",
+  "base_sha256": "ea2260f4d9715ffe713d9cec0c79c6850e1f4855e70c3220465063ca91bb4d96",
+  "p1_sha256": "e6fde3e32be72f03c99aa1992ada791d4096fdf44f969e20d0df9f3af227bad6",
+  "p2_sha256": "11cbe03f17080665a86c685bcd4f7bae15149866e960187b52504428ee9d71f4"
+}

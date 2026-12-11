@@ -1,0 +1,30 @@
+{
+  "cmd": "train",
+  "name": "cvae_smoke",
+  "device": "cpu",
+  "threads": 1,
+  "seed": 42,
+  "epochs": 2,
+  "train_n": 4000,
+  "dev_n": 500,
+  "test_n": 500,
+  "knn_n": 2000,
+  "latent": 8,
+  "batch": 512,
+  "state_dim": 11,
+  "action_dim": 3,
+  "likelihood_sigma": 0.2,
+  "torch_version": "1.11.0+cu113",
+  "seconds": 7.727618387900293,
+  "episode_counts": [
+    1749,
+    218,
+    220
+  ],
+  "transition_counts": [
+    800119,
+    99424,
+    100457
+  ],
+  "source_sha256": "485732787a16f674eb4b824483a03d70c86069df163f48ff77880dfa7e1b7c55"
+}

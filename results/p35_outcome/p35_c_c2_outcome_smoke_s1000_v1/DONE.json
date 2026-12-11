@@ -1,0 +1,54 @@
+{
+  "experiment_id": "P3.5-C-C2",
+  "title": "Strength-Matched Multi-Update Outcome Evaluation",
+  "stage": 1000,
+  "methods": [
+    "fixed",
+    "no_kl",
+    "support_matched",
+    "advantage_matched",
+    "support_shuffled_matched",
+    "advantage_shuffled_matched"
+  ],
+  "start_batches": [
+    0,
+    4
+  ],
+  "updates": 60,
+  "matched_updates": 40,
+  "baseline_checks": 80,
+  "matching_tolerance": 0.0001,
+  "max_relative_error": 9.971034145806432e-06,
+  "matching_reference": "fixed_trajectory_per_update",
+  "baseline_reproduction_passed": true,
+  "matching_passed": true,
+  "evaluation_episodes": 192,
+  "smoke": true,
+  "horizons": [
+    1,
+    5
+  ],
+  "validation_seeds": [
+    85000,
+    85001,
+    85002,
+    85003
+  ],
+  "test_seeds": [
+    86000,
+    86001,
+    86002,
+    86003
+  ],
+  "independent_training_seed": false,
+  "stored_batches_reused": true,
+  "matching_errors_above_1e5": 0,
+  "executed_source_sha256": "b40efac9b588e31a90e48ffa8168d86ffe86c6963f7cf85f0de0ae7a82366af1",
+  "c1_source_sha256": "758e090fec0c5b51326b58240253b32f576c9745909a40c66484f4ef034689a6",
+  "new_training_interactions": 0,
+  "optimizer_restored": true,
+  "critics_frozen": true,
+  "teacher_frozen": true,
+  "source_sha256": "02b40bb86213c091eaaef1aa728117e5416f7b2c95c1a01a8ade7102cbbc4349",
+  "checkpoint_sha256": "facc01c1d598b70a53023b7bfec5f971040d7a900761d99b30fecd1c9c21b207"
+}

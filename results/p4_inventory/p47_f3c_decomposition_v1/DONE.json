@@ -1,0 +1,9 @@
+{
+  "scenario_replicate_groups": 72,
+  "decomposition_rows": 432,
+  "candidate_rows": 3024,
+  "f3b_selection_reproduced": true,
+  "exact_benchmarks_diagnostic_only": true,
+  "new_monte_carlo_rollouts": 0,
+  "budget_tolerance": 0.01
+}

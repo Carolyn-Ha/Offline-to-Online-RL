@@ -1,0 +1,12 @@
+{
+  "stages": [
+    100,
+    500,
+    1000
+  ],
+  "actor_updates": 600,
+  "episodes": 6000,
+  "bootstrap_replicates": 10000,
+  "bootstrap_seed": 4201,
+  "bootstrap": "crossed batch and eval seed"
+}

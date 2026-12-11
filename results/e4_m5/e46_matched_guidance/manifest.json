@@ -1,0 +1,20 @@
+{
+  "gamma": 0.99,
+  "fixed_probability": 0.5,
+  "rank_logistic_slope": 2.0,
+  "shuffle_replicates": 30,
+  "matching_target": "discounted action-changing teacher usage",
+  "students": [
+    "level6",
+    "level10",
+    "mixed6_10"
+  ],
+  "teacher_level": 8,
+  "demand_scales": [
+    0.75,
+    1.0,
+    1.25,
+    1.5,
+    2.0
+  ]
+}

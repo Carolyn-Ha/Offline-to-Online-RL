@@ -1,0 +1,6 @@
+mode,signal_records,joint_records,exact_candidates,candidate_validations,selection_evaluations
+correct,24,432,1008,3024,1944
+assumed,24,432,1008,3024,1944
+noise05,24,432,1008,3024,1944
+noise10,24,432,1008,3024,1944
+shuffled,24,432,1008,3024,1944

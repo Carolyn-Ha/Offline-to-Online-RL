@@ -1,0 +1,12 @@
+{
+  "experiment_id": "P4.7-F3-E",
+  "selection_records": 8640,
+  "candidate_records": 15120,
+  "signal_records": 360,
+  "bootstrap_replicates": 20000,
+  "bootstrap_unit": "scenario",
+  "fixed_synthetic_scenario_grid": true,
+  "multiplicity_adjusted": false,
+  "finite_sample_safety_guaranteed": false,
+  "observed_failure_records": 6
+}

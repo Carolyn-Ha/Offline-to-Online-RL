@@ -1,0 +1,2 @@
+n,sign_agreement_rate,mean_delta_q1,mean_delta_q2,mean_delta_disagreement,median_delta_disagreement,mean_absolute_benefit,delta_q1_q2_correlation,max_reproduction_error,both_positive_0_1,both_negative_0_1
+1500,0.694,-0.14686471,-0.14176747,0.21413702,0.13148499,0.22364332,0.518679458707586,9.15557812500023e-05,0.04533333333333334,0.31933333333333336

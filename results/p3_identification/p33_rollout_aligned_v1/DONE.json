@@ -1,0 +1,10 @@
+{
+  "states": 40,
+  "mc_draws": 320,
+  "mc_per_state": 8,
+  "gamma": 0.99,
+  "backup_entropy": false,
+  "max_target_backup": false,
+  "stage": 1000,
+  "elapsed": 240
+}

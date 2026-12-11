@@ -1,0 +1,4 @@
+stage,critic_return_sign_agreement,critic_test_best_agreement,validation_test_best_agreement
+100,0.31666666666666665,0.1,0.25
+500,0.3,0.2,0.2
+1000,0.3333333333333333,0.25,0.45

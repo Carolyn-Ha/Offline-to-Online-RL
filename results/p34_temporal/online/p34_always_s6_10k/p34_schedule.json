@@ -1,0 +1,7 @@
+{
+  "start_exclusive": 0,
+  "end_inclusive": 10000,
+  "lambda_active": 0.1,
+  "total_steps": 10000,
+  "nominal_budget": 1000.0
+}

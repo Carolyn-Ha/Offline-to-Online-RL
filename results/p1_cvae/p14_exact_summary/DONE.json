@@ -1,0 +1,12 @@
+{
+  "runs": 9,
+  "seeds": [
+    4,
+    5,
+    6
+  ],
+  "source": "original_evaluation_csv",
+  "rounding_difference": 0.00014476223900294904,
+  "baseline_check": true,
+  "evaluation_grid_check": true
+}

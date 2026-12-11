@@ -1,0 +1,7 @@
+mode,true_rho,assumed_rho,assumed_error,replicate,family,n_validation,method,selected_beta,gamma,fallback,partial_mixture,true_saving_pct,test_saving_pct,true_budget_error_pct,test_budget_error_pct,true_violation,test_violation,true_harm,test_harm,discrete_oracle,mixture_oracle,mixture_oracle_gap
+noise05,0.9,0.98,0.25,1,nominal,512,original_joint,16.0,1.0,False,False,4.235759,4.256915,1.030856,0.545158,True,False,False,False,3.942174,4.108972,-0.126787
+noise05,0.9,0.98,0.25,1,nominal,512,matched_discrete,16.0,1.0,False,False,4.235759,4.256915,1.030856,0.545158,True,False,False,False,3.942174,4.108972,-0.126787
+noise05,0.9,0.98,0.25,1,nominal,512,slack_mixture,16.0,1.0,False,False,4.235759,4.256915,1.030856,0.545158,True,False,False,False,3.942174,4.108972,-0.126787
+noise10,0.9,0.98,0.25,1,nominal,512,original_joint,16.0,1.0,False,False,4.226073,4.236979,1.113452,0.618603,True,False,False,False,3.868955,3.868955,-0.357118
+noise10,0.9,0.98,0.25,1,nominal,512,matched_discrete,16.0,1.0,False,False,4.226073,4.236979,1.113452,0.618603,True,False,False,False,3.868955,3.868955,-0.357118
+noise10,0.9,0.98,0.25,1,nominal,512,slack_mixture,16.0,1.0,False,False,4.226073,4.236979,1.113452,0.618603,True,False,False,False,3.868955,3.868955,-0.357118

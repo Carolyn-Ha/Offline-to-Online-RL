@@ -1,0 +1,4 @@
+family,n_validation,feasibility_loss,budget_loss,outcome_loss,selection_loss
+empirical,128,0.160806,2.215914,0.000602,0
+empirical,512,0.160806,1.386813,0.0,0
+empirical,2048,0.160806,0.834092,0.0,0

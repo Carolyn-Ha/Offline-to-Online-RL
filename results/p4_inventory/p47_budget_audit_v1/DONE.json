@@ -1,0 +1,11 @@
+{
+  "scenarios": 24,
+  "candidate_evaluations": 168,
+  "oracle_reproduction": true,
+  "correct_model_reproduction": true,
+  "nominal_budget_matching": true,
+  "true_budget_matching_guaranteed": false,
+  "utility_held_correct": true,
+  "independent_validation": false,
+  "empirical_calibration_implemented": false
+}

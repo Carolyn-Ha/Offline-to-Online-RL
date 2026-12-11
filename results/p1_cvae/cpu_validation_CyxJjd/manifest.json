@@ -1,0 +1,15 @@
+{
+  "pilot": "results/e2_6_study/pilot_s0_evalfix",
+  "pilot_seed": 0,
+  "stages": [
+    100,
+    500,
+    1000
+  ],
+  "batches_per_stage": 4,
+  "batch_size": 128,
+  "latent_mc": 16,
+  "stochastic_action_samples": 8,
+  "device": "cpu",
+  "torch": "1.11.0+cu113"
+}

@@ -1,0 +1,10 @@
+{
+  "rows": 12,
+  "student_level": 10,
+  "teacher_level": 8,
+  "policy_structure_verified": true,
+  "affine_value_verified": true,
+  "closed_form_verified": true,
+  "max_affine_error": 6.821210263296962e-13,
+  "max_utility_error": 6.821210263296962e-13
+}

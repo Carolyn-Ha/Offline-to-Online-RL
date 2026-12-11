@@ -1,0 +1,26 @@
+{
+  "seed": 42,
+  "logged_transitions": 50000,
+  "teacher_base_stock": 8,
+  "student_base_stocks": [
+    6,
+    10
+  ],
+  "behavior_targets": [
+    4,
+    6,
+    8,
+    10,
+    12
+  ],
+  "behavior_probabilities": [
+    0.05,
+    0.1,
+    0.7,
+    0.1,
+    0.05
+  ],
+  "minimum_state_count": 20,
+  "gamma": 0.99,
+  "capacity": 40
+}

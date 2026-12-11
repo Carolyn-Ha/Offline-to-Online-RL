@@ -1,0 +1,12 @@
+{
+  "rows": 60,
+  "scenarios": 30,
+  "ensemble_types": [
+    "local",
+    "polarity_stress"
+  ],
+  "true_score_used_for_evaluation_only": true,
+  "confidence_threshold": 0.8,
+  "independent_validation": false,
+  "algorithm_trained": false
+}

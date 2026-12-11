@@ -1,0 +1,16 @@
+{
+  "rows": 36,
+  "observation_errors": [
+    0.0,
+    0.1,
+    0.25,
+    0.5
+  ],
+  "reference": "E4.9",
+  "reference_policy": "student",
+  "perfect_information_check": true,
+  "fixed_reference_check": true,
+  "lp_bound_check": true,
+  "budget_matching_check": true,
+  "evaluation": "exact"
+}

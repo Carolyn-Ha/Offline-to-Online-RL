@@ -1,0 +1,27 @@
+{
+  "smoke": true,
+  "scenarios": 3,
+  "replicates": 1,
+  "n_calibration": 512,
+  "validation_sizes": [
+    128
+  ],
+  "n_test": 512,
+  "selection_evaluations": 27,
+  "candidate_validations": 42,
+  "budget_tolerance_relative": 0.01,
+  "alpha_family": 0.05,
+  "alpha_per_check": 0.004166666666666667,
+  "paired_crn": true,
+  "disjoint_cal_val_test": true,
+  "selection_before_test": true,
+  "exact_model_evaluation_only_after_selection": true,
+  "experiment_id": "P4.7-F3-D",
+  "utility_mode": "assumed",
+  "utility_held_correct": false,
+  "utility_noise_draws_per_scenario": 1,
+  "source_sha256": "3ac7fdaa6cbbcfd8edbcbf4cf7048b46f11d3c3861636964bc865b036d47532a",
+  "calibration_source_sha256": "f909f3209c699cd098a38bd5d505d6c94897eab42cab6a9b7c9a62b3d738def4",
+  "finite_sample_safety_guaranteed": false,
+  "independent_sku_validation": false
+}

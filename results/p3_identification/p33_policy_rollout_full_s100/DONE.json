@@ -1,0 +1,10 @@
+{
+  "smoke": false,
+  "rows": 200,
+  "stages": [
+    100
+  ],
+  "lambdas": [
+    0.1
+  ]
+}

@@ -1,0 +1,13 @@
+{
+  "window": 60,
+  "quantile": 0.9,
+  "teacher_target": 8,
+  "static_target": 8,
+  "fixed_mix": 0.5,
+  "initial_inventory": 0,
+  "capacity": 40,
+  "max_order": 30,
+  "ordering_cost": 1.0,
+  "holding_cost": 0.5,
+  "shortage_cost": 5.0
+}

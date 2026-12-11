@@ -1,0 +1,10 @@
+{
+  "runs": 9,
+  "seeds": [
+    4,
+    5,
+    6
+  ],
+  "source": "rounded_evaluation_logs",
+  "auc": "trapezoidal_normalized"
+}

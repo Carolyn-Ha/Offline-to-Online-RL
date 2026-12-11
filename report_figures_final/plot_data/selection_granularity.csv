@@ -1,0 +1,4 @@
+stage,stage_selection_vs_fixed,batch_selection_vs_fixed
+100,0.366,-0.077
+500,0.016,-0.201
+1000,0.0,-0.038

@@ -1,0 +1,11 @@
+{
+  "rows": 279,
+  "primary_mc": 16,
+  "sensitivity_mc": 64,
+  "device": "cpu",
+  "hashes": {
+    "experiments/p1_cvae/scoring.py": "0fb53352832d3a890bad64f56b2be69fac9cbedb03e2faa5a1d710053183f2f7",
+    "results/e3_3_cvae/cvae_main/model.pt": "0c2eedb26474d2818154e0771d80d72359add52d73fe6326686005deadb5a45f",
+    "results/e3_3_cvae/cvae_main/normalization.npz": "cf32baa0dfc256c362887a800220a7f5a51c76d559d68c573abfc5ff62e94bcb"
+  }
+}

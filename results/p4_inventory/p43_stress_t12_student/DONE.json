@@ -1,0 +1,11 @@
+{
+  "rows": 9,
+  "evaluation": "exact",
+  "transition_reproduction": true,
+  "inventory_reference_check": true,
+  "reference_policy": "student",
+  "threshold": 12,
+  "negative_control": true,
+  "budget_matching": true,
+  "lp_bound_check": true
+}

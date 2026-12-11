@@ -1,0 +1,6 @@
+mode,selection_records,candidate_records,signal_records,active_candidates
+correct,1728,3024,72,1878
+assumed,1728,3024,72,1878
+noise05,1728,3024,72,1796
+noise10,1728,3024,72,1817
+shuffled,1728,3024,72,1553

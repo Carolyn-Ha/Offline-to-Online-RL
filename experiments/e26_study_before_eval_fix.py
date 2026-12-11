@@ -1,0 +1,353 @@
+"""E2.6/E2.7 exploratory follow-up. Run from ~/CORL in corl-legacy.
+Does not modify original scripts. See --help. Requires the Dec 4 B2 pilot.
+"""
+import argparse, copy, csv, hashlib, json, os, random, sys, time
+from pathlib import Path
+import numpy as np
+import torch
+
+BASE = Path('experiments/e2_5_b_online_pilot.py')
+ROOT = Path('results/e2_6_study')
+STAGES = (100, 500, 1000)
+EPS = 1e-10
+
+
+def rng_get():
+    return (random.getstate(), np.random.get_state(), torch.get_rng_state(),
+            torch.cuda.get_rng_state_all() if torch.cuda.is_available() else None)
+
+
+def rng_restore(x):
+    random.setstate(x[0]); np.random.set_state(x[1]); torch.set_rng_state(x[2])
+    if x[3] is not None: torch.cuda.set_rng_state_all(x[3])
+
+
+def sha(p):
+    return hashlib.sha256(p.read_bytes()).hexdigest()
+
+
+def append_csv(path, row):
+    exists = path.exists()
+    with path.open('a', newline='') as f:
+        w = csv.DictWriter(f, fieldnames=list(row))
+        if not exists: w.writeheader()
+        w.writerow(row)
+
+
+def gradients(loss, params):
+    gs = torch.autograd.grad(loss, params, retain_graph=True, allow_unused=True)
+    return torch.cat([(torch.zeros_like(p) if g is None else g).detach().reshape(-1)
+                      for p, g in zip(params, gs)])
+
+
+def cosine(a,b):
+    den = a.norm()*b.norm()
+    return float((a@b/den).item()) if den.item()>1e-12 else float('nan')
+
+
+def install(ns, opt, run):
+    core = ns['core']; args=ns['args']; config=ns['config']
+    assert config.batch_size==256 and config.mixing_ratio==.5 and config.offline_iterations==0
+    config.eval_seed = opt.eval_seed
+    config.name = 'E26-'+run.name
+    config.checkpoints_path = None
+    snapshots = opt.command=='pilot'
+    stage_set = set(STAGES) if snapshots else set()
+    buffers=[]; current={'step':0, 'alpha':None}
+    sample = core.ReplayBuffer.sample
+    def capture_sample(buf, *a, **kw):
+        if not any(buf is b for b in buffers): buffers.append(buf)
+        return sample(buf,*a,**kw)
+    core.ReplayBuffer.sample=capture_sample
+
+    # Preserve all process RNG streams around evaluation (including step zero).
+    eval_original=ns['original_eval']
+    def isolated_eval(env, actor, device, n_episodes, seed):
+        states=[]; track=snapshots and current['step'] in stage_set
+        old=actor.act; had='act' in actor.__dict__
+        def record(state, *a, **kw):
+            states.append(np.asarray(state,dtype=np.float32).copy())
+            return old(state,*a,**kw)
+        rng=rng_get(); was_training=actor.training
+        try:
+            if track: actor.act=record
+            result=eval_original(env,actor,device,n_episodes,seed)
+        finally:
+            if track:
+                if had: actor.act=old
+                else: del actor.act
+            actor.train(was_training)
+            rng_restore(rng)
+        if track:
+            if not states: raise RuntimeError('No held-out evaluation states captured')
+            data=np.stack(states)
+            idx=np.random.default_rng(72000+current['step']).choice(len(data),min(opt.holdout,len(data)),replace=False)
+            np.save(run/f'holdout_{current["step"]:04d}.npy',data[np.sort(idx)])
+            print('[HOLDOUT]',current['step'],len(idx),flush=True)
+        return result
+    ns['original_eval']=isolated_eval
+    # Original guided_policy_loss is retained for no-KL pilot. Fixed/gated runs
+    # use precisely the same original RL loss + existing forward KL on online states.
+    guided=core.CalQL._policy_loss
+    base=ns['original_policy_loss']
+    forward_kl=ns['forward_kl']
+    def policy(self, observations, actions, new_actions, alpha, log_pi):
+        current['alpha']=float(alpha.detach().mean().item())
+        if snapshots or opt.arm=='no_kl':
+            return guided(self,observations,actions,new_actions,alpha,log_pi)
+        loss=base(self,observations,actions,new_actions,alpha,log_pi)
+        k=forward_kl(self.teacher,self.actor,self.online_states_for_guide).mean()
+        params=[p for p in self.actor.parameters() if p.requires_grad]
+        g=gradients(loss,params); h=gradients(k,params)
+        c=cosine(g,h)
+        factor=.25 if opt.arm=='gate' and np.isfinite(c) and c<0 else 1.
+        lam=opt.lam*factor
+        append_csv(run/'strength.csv',dict(step=self.pilot_step,cosine=c,gate=factor,
+                   effective_lambda=lam,kl=float(k.detach()),penalty=lam*float(k.detach()),
+                   rl_grad=float(g.norm()),kl_grad=float(h.norm()),
+                   reg_grad=lam*float(h.norm())))
+        return loss+lam*k
+    core.CalQL._policy_loss=policy
+    train=core.CalQL.train
+    def train_capture(self,batch):
+        out=train(self,batch); step=int(self.pilot_step); current['step']=step
+        if snapshots and step in stage_set:
+            if len(buffers)!=2: raise RuntimeError('Expected offline and online replay buffers, found '+str(len(buffers)))
+            # The source was audited: sample offline first, online second, then vstack.
+            rng=rng_get()
+            try:
+                batches=[]
+                for _ in range(opt.batches):
+                    off=sample(buffers[0],128); on=sample(buffers[1],128)
+                    batches.append(torch.vstack((off[0],on[0])).detach().cpu())
+                ref=ns['reference']
+                if not (run/'knn_reference.npz').exists():
+                    np.savez(run/'knn_reference.npz',x=ref['nn']._fit_X,mu=ref['mu'],sd=ref['sd'],
+                             median=ref['d_median'],iqr=ref['d_iqr'],k=ref['nn'].n_neighbors)
+                state=self.state_dict()
+                for k in ('actor','critic1','critic2','actor_optim','critic_1_optimizer','critic_2_optimizer'):
+                    if k not in state: raise RuntimeError('Missing trainer checkpoint key: '+k)
+                payload={'step':step,'trainer':state,'teacher':self.teacher.state_dict(),
+                         'alpha':current['alpha'],'states':torch.stack(batches),
+                         'actor_lr':[p['lr'] for p in self.actor_optimizer.param_groups],
+                         'q_layers':config.q_n_hidden_layers,'orthogonal_init':config.orthogonal_init}
+                torch.save(payload,run/f'checkpoint_{step:04d}.pt')
+                print('[SNAPSHOT]',step,'batches',len(batches),'LR',payload['actor_lr'],flush=True)
+            finally: rng_restore(rng)
+        return out
+    core.CalQL.train=train_capture
+
+
+def launch(opt):
+    if opt.command=='pilot':
+        opt.arm='no_kl'; opt.steps=1000; opt.eval_freq=100; opt.lam=0.0
+    else:
+        if opt.arm=='matched':
+            gate=ROOT/opt.gate_run/'strength.csv'
+            import pandas as pd
+            df=pd.read_csv(gate)
+            if len(df)!=opt.steps or df.step.tolist()!=list(range(1,opt.steps+1)):
+                raise RuntimeError('Gate calibration is incomplete or step budget differs')
+            if df.kl.sum()<=EPS: raise RuntimeError('Cannot calibrate with zero KL')
+            opt.lam=float(df.penalty.sum()/df.kl.sum())
+            print('Gate-reference penalty-matched constant lambda:',opt.lam,flush=True)
+        elif opt.arm=='no_kl': opt.lam=0.0
+    run=ROOT/opt.name
+    run.mkdir(parents=True,exist_ok=False)
+    source=BASE.read_text()
+    root='results/e2_5/online_pilot'
+    anchor='core.train.__wrapped__(config)'
+    baseline='args.eval_episodes, args.seed,'
+    for a in (root,anchor,baseline):
+        if source.count(a)!=1: raise RuntimeError('Local source anchor mismatch: '+a)
+    for a in ('def forward_kl(', 'def guided_policy_loss(', 'N_ONLINE = 128'):
+        if a not in source: raise RuntimeError('Local source mismatch: '+a)
+    source=source.replace(root,str(run)).replace(baseline,'args.eval_episodes, config.eval_seed,')
+    source=source.replace(anchor,'_install_study(globals(), _study_opt, _study_run)\n'+anchor)
+    (run/'manifest.json').write_text(json.dumps(dict(vars(opt),source_sha256=sha(BASE),
+            core_sha256=sha(Path('algorithms/finetune/cal_ql.py')),torch=torch.__version__),indent=2))
+    (run/'executed_source.py').write_text(source)
+    method='no_kl' if opt.arm=='no_kl' else 'fixed'
+    sys.argv=[str(BASE),'--method',method,'--seed',str(opt.seed),'--steps',str(opt.steps),
+              '--lambda-kl',str(opt.lam),'--eval-freq',str(opt.eval_freq),'--eval-episodes',str(opt.episodes)]
+    start=time.monotonic()
+    ns={'__name__':'__main__','__file__':str(BASE),'_install_study':install,'_study_opt':opt,'_study_run':run}
+    exec(compile(source,str(BASE),'exec'),ns)
+    if opt.command=='pilot':
+        for s in STAGES:
+            for f in (run/f'checkpoint_{s:04d}.pt',run/f'holdout_{s:04d}.npy'):
+                if not f.exists(): raise RuntimeError('Missing '+str(f))
+    (run/'DONE.json').write_text(json.dumps({'seconds':time.monotonic()-start,'lambda':opt.lam},indent=2))
+    print('[STUDY DONE]',run,flush=True)
+
+
+def gaussian(actor,s):
+    mu,ls=torch.split(actor.base_network(s),actor.action_dim,dim=-1)
+    ls=actor.log_std_multiplier()*ls+actor.log_std_offset()
+    return mu,ls.clamp(actor.tanh_gaussian.log_std_min,actor.tanh_gaussian.log_std_max)
+
+
+def kl(teacher,actor,s):
+    with torch.no_grad(): mt,lt=gaussian(teacher,s)
+    ms,ls=gaussian(actor,s)
+    return (ls-lt+(torch.exp(2*lt)+(mt-ms).square())/(2*torch.exp(2*ls))-.5).sum(-1)
+
+
+def audit(opt):
+    import __main__, pandas as pd
+    from sklearn.neighbors import NearestNeighbors
+    from scipy.stats import spearmanr
+    from algorithms.finetune import cal_ql as core
+    __main__.Scalar=core.Scalar
+    device='cuda' if torch.cuda.is_available() else 'cpu'
+    run=ROOT/opt.pilot_run; out=ROOT/opt.name
+    if not (run/'DONE.json').exists(): raise RuntimeError('Pilot not marked complete')
+    out.mkdir(parents=True,exist_ok=False)
+    ref=np.load(run/'knn_reference.npz'); nn=NearestNeighbors(n_neighbors=int(ref['k']),n_jobs=1).fit(ref['x'])
+    def distance(s,a):
+        f=torch.cat((s,a),-1).detach().cpu().numpy()
+        return torch.as_tensor(nn.kneighbors((f-ref['mu'])/ref['sd'])[0].mean(1),device=device,dtype=s.dtype)
+    records=[]; state_rows=[]
+    for stage in STAGES:
+        p=torch.load(run/f'checkpoint_{stage:04d}.pt',map_location='cpu'); st=p['trainer']
+        # Build the same model architectures used by the pilot.
+        def actor_new(state):
+            a=core.TanhGaussianPolicy(11,3,1.0,orthogonal_init=p['orthogonal_init']).to(device)
+            a.load_state_dict(state); a.eval(); return a
+        def critic_new(key):
+            q=core.FullyConnectedQFunction(11,3,p['orthogonal_init'],p['q_layers']).to(device)
+            q.load_state_dict(st[key]); q.eval(); q.requires_grad_(False); return q
+        teacher=actor_new(p['teacher']); teacher.requires_grad_(False)
+        q1,q2=critic_new('critic1'),critic_new('critic2'); init=actor_new(st['actor'])
+        alpha=float(p['alpha'])
+        def q(s,a): return torch.minimum(q1(s,a),q2(s,a)).reshape(-1)
+        h=torch.as_tensor(np.load(run/f'holdout_{stage:04d}.npy'),device=device,dtype=torch.float32)
+        # Remove exact duplicate states and exact overlap with all saved training batches.
+        train_set={row.tobytes() for row in p['states'].numpy().reshape(-1,11)}
+        arr=np.unique(h.cpu().numpy(),axis=0)
+        arr=np.asarray([row for row in arr if row.tobytes() not in train_set],dtype=np.float32)
+        if len(arr)<32: raise RuntimeError('Insufficient distinct held-out evaluation states')
+        h=torch.as_tensor(arr,device=device)
+        with torch.no_grad():
+            at,_=teacher(h,deterministic=True); ai,_=init(h,deterministic=True)
+            dist=distance(h,at); adv=q(h,at)-q(h,ai)
+            disagree=((q1(h,at)-q1(h,ai))-(q2(h,at)-q2(h,ai))).abs().reshape(-1)
+            delta_action=(at-ai).norm(dim=-1); kl0=kl(teacher,init,h)
+        for bi,b in enumerate(p['states']):
+            s=b.to(device); online=s[-128:]
+            with torch.no_grad():
+                ta,_=teacher(online,deterministic=True); ia,_=init(online,deterministic=True)
+                ds=distance(online,ta); bs=q(online,ta)-q(online,ia)
+                ws=torch.sigmoid(-(ds-float(ref['median']))/max(float(ref['iqr']),EPS))
+                if torch.unique(online,dim=0).shape[0]<16: ws=torch.ones_like(ws)
+                wa=torch.sigmoid(bs/(torch.quantile(bs,.75)-torch.quantile(bs,.25)).clamp_min(.1))
+                ws=ws/ws.mean().clamp_min(1e-8); wa=wa/wa.mean().clamp_min(1e-8)
+                prekl=kl(teacher,init,online)
+                match=float((ws*prekl).mean()/prekl.mean()) if prekl.mean().item()>EPS else 1.
+            gen=torch.Generator(device=device).manual_seed(83000+stage+bi)
+            perm=torch.randperm(len(ws),device=device,generator=gen)
+            outcomes={}; summaries={}
+            for method in ('no_kl','fixed','support','advantage','shuffled','matched_support','gate'):
+                a=actor_new(st['actor']); optim=torch.optim.Adam(a.parameters()); optim.load_state_dict(copy.deepcopy(st['actor_optim']))
+                # Common random numbers for all methods and for the holdout surrogate.
+                torch.manual_seed(93000+stage+bi)
+                ac,lp=a(s,deterministic=False); loss=(alpha*lp.reshape(-1)-q(s,ac)).mean()
+                k=kl(teacher,a,online); params=list(a.parameters())
+                g=gradients(loss,params); hk=gradients(k.mean(),params); c=cosine(g,hk)
+                weight={'support':ws,'advantage':wa,'shuffled':ws[perm]}.get(method,torch.ones_like(k))
+                lam=0. if method=='no_kl' else opt.lam
+                if method=='matched_support': lam*=match
+                if method=='gate' and np.isfinite(c) and c<0: lam*=.25
+                reg=lam*(weight*k).mean(); rg=gradients(reg,params)
+                optim.zero_grad(set_to_none=True); (loss+reg).backward(); optim.step()
+                with torch.no_grad():
+                    a_post,_=a(h,deterministic=True); post_q=q(h,a_post); post_kl=kl(teacher,a,h)
+                    # Use the identical stochastic evaluation draws for each branch.
+                    torch.manual_seed(103000+stage+bi)
+                    sampled,logp=a(h,deterministic=False)
+                    surrogate=(q(h,sampled)-alpha*logp.reshape(-1))
+                outcomes[method]=(post_q,post_kl,surrogate)
+                summaries[method]=dict(stage=stage,batch=bi,method=method,base_loss=float(loss.detach()),
+                    cosine=c,rl_grad=float(g.norm()),kl_grad=float(hk.norm()),reg_grad=float(rg.norm()),
+                    effective_lambda=lam,penalty=float(reg.detach()),mean_support=float(ds.mean()),
+                    mean_advantage=float(bs.mean()),mean_pre_kl=float(prekl.mean()))
+            base_losses=[x['base_loss'] for x in summaries.values()]
+            if max(base_losses)-min(base_losses)>1e-4: raise RuntimeError('Paired base loss mismatch')
+            q0,k0,v0=outcomes['no_kl']
+            for method,(qv,kv,vv) in outcomes.items():
+                dq=qv-q0; dk=kv-k0; dv=vv-v0
+                records.append(dict(summaries[method],q_gain=float(dq.mean()),kl_change=float(dk.mean()),
+                                     surrogate_gain=float(dv.mean()),heldout_states=len(h)))
+                if method=='fixed':
+                    for i in range(len(h)):
+                        state_rows.append(dict(stage=stage,batch=bi,state_id=i,familiarity=-float(dist[i]),
+                              advantage=float(adv[i]),critic_disagreement=float(disagree[i]),
+                              action_distance=float(delta_action[i]),pre_kl=float(kl0[i]),
+                              q_gain=float(dq[i]),surrogate_gain=float(dv[i]),kl_change=float(dk[i])))
+        print('[AUDIT STAGE DONE]',stage,len(p['states']),len(h),flush=True)
+    df=pd.DataFrame(records); sd=pd.DataFrame(state_rows)
+    df.to_csv(out/'paired_batches.csv',index=False); sd.to_csv(out/'state_signals.csv',index=False)
+    # Bootstrap paired batch means, conditional on one checkpoint/replay and fixed holdout.
+    rng=np.random.default_rng(42); table=[]
+    for (stage,m),g in df.groupby(['stage','method']):
+        for endpoint in ('q_gain','surrogate_gain','kl_change'):
+            v=g[endpoint].to_numpy(); draws=rng.choice(v,(2000,len(v)),replace=True).mean(1)
+            table.append(dict(stage=stage,method=m,endpoint=endpoint,mean=v.mean(),lo=np.quantile(draws,.025),hi=np.quantile(draws,.975),batches=len(v)))
+    summary=pd.DataFrame(table); summary.to_csv(out/'paired_summary.csv',index=False)
+    corr=[]
+    def rank(x,y):
+        x=np.asarray(x);y=np.asarray(y); ok=np.isfinite(x)&np.isfinite(y)
+        return float(spearmanr(x[ok],y[ok])[0]) if ok.sum()>2 and np.std(x[ok])>0 and np.std(y[ok])>0 else np.nan
+    # State-level: average across paired batches first, do not treat repeated states as independent.
+    for stage,g in sd.groupby('stage'):
+        h=g.groupby('state_id').mean(numeric_only=True)
+        for signal in ('familiarity','advantage','critic_disagreement','action_distance','pre_kl'):
+            for target in ('q_gain','surrogate_gain'):
+                corr.append(dict(stage=stage,unit='heldout_state',signal=signal,target=target,rho=rank(h[signal],h[target]),n=len(h)))
+    # Batch-level: compare within stages rather than pooling stage differences.
+    for stage,g in df[df.method=='fixed'].groupby('stage'):
+        g=g.copy(); g['grad_ratio']=g.kl_grad/g.rl_grad.clip(lower=EPS);g['familiarity']=-g.mean_support
+        for signal in ('cosine','grad_ratio','familiarity','mean_advantage','mean_pre_kl'):
+            for target in ('q_gain','surrogate_gain'):
+                corr.append(dict(stage=stage,unit='paired_batch',signal=signal,target=target,rho=rank(g[signal],g[target]),n=len(g)))
+    cr=pd.DataFrame(corr);cr.to_csv(out/'signal_correlations.csv',index=False)
+    print(summary[summary.endpoint=='q_gain'].to_string(index=False)); print(cr.to_string(index=False))
+    (out/'DONE.json').write_text(json.dumps({'pilot':str(run),'lambda':opt.lam,'stages':STAGES}))
+
+
+def summarize(opt):
+    import pandas as pd
+    rows=[]
+    for p in sorted(ROOT.glob('*/DONE.json')):
+        run=p.parent
+        if not (run/'manifest.json').exists(): continue
+        m=json.loads((run/'manifest.json').read_text()); done=json.loads(p.read_text())
+        files=list(run.glob('*_evaluations.csv'))
+        if len(files)!=1: continue
+        d=pd.read_csv(files[0]); x=d.online_step.to_numpy(); y=d.normalized_score.to_numpy()
+        if x[0]!=0 or x[-1]!=m['steps'] or len(np.unique(x))!=len(x): raise RuntimeError('Bad evaluation grid '+str(run))
+        row=dict(run=run.name,arm=m['arm'],seed=m['seed'],eval_seed=m['eval_seed'],steps=m['steps'],lambda_nominal=m['lam'],
+                 auc=np.trapz(y,x)/x[-1],drop=y[0]-y[1:].min(),final=y[-1],seconds=done['seconds'])
+        if (run/'strength.csv').exists():
+            z=pd.read_csv(run/'strength.csv');row.update(mean_lambda=z.effective_lambda.mean(),mean_penalty=z.penalty.mean(),
+              mean_reg_grad=z.reg_grad.mean(),conflict_fraction=(z.cosine<0).mean())
+        rows.append(row)
+    df=pd.DataFrame(rows);print(df.to_string(index=False));
+    if not df.empty: df.to_csv(ROOT/'study_summary.csv',index=False)
+
+
+def main():
+    p=argparse.ArgumentParser(description=__doc__); sub=p.add_subparsers(dest='command',required=True)
+    for name in ('pilot','online'):
+        a=sub.add_parser(name);a.add_argument('--name',required=True);a.add_argument('--seed',type=int,default=0)
+        a.add_argument('--eval-seed',type=int,default=10000);a.add_argument('--episodes',type=int,default=5)
+        a.add_argument('--lam',type=float,default=.1);a.add_argument('--steps',type=int,default=1000);a.add_argument('--eval-freq',type=int,default=100)
+        a.add_argument('--batches',type=int,default=20);a.add_argument('--holdout',type=int,default=256)
+        a.add_argument('--arm',choices=['no_kl','fixed','gate','matched'],default='no_kl');a.add_argument('--gate-run',default='gate_s0')
+    a=sub.add_parser('audit');a.add_argument('--pilot-run',default='pilot_s0');a.add_argument('--name',default='audit_s0');a.add_argument('--lam',type=float,default=.1)
+    sub.add_parser('summary'); opt=p.parse_args()
+    if opt.command in ('pilot','online'): launch(opt)
+    elif opt.command=='audit': audit(opt)
+    else: summarize(opt)
+
+if __name__=='__main__': main()

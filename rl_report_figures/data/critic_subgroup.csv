@@ -1,0 +1,4 @@
+protocol,utility,low,high,rank_corr,rank_low,rank_high
+8 stochastic draws,19.156,11.34,27.249,-0.647,,
+40 stochastic draws,19.694,12.572,27.057,-0.69,-0.861,-0.421
+New evaluation episodes,31.748,18.048,45.712,-0.558,,

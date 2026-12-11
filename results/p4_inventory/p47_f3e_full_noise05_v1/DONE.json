@@ -1,0 +1,27 @@
+{
+  "experiment_id": "P4.7-F3-E",
+  "title": "Slack-Aware Certification",
+  "date": "2026-12-10T13:47:30.716643",
+  "mode": "noise05",
+  "smoke": false,
+  "scenarios": 24,
+  "replicates": 3,
+  "validation_sizes": [
+    128,
+    512,
+    2048
+  ],
+  "selection_records": 1728,
+  "candidate_records": 3024,
+  "budget_tolerance": 0.01,
+  "alpha_family": 0.05,
+  "alpha_per_new_check": 0.0038461538461538464,
+  "mixture_level": "trajectory",
+  "fresh_utility_noise_per_replicate": true,
+  "selection_before_test": true,
+  "oracle_evaluation_only": true,
+  "test_mixture_evaluated_in_expectation": true,
+  "finite_sample_safety_guaranteed": false,
+  "source_sha256": "65430112ddaff9f1f1810029a93e9be4a4ff3be9d1f2748625231b6979ecfe9a",
+  "parent_sha256": "008b0c88b9caf877bd2bb51a8715ec9aca904ed3152e093a81b608b03388a9ad"
+}

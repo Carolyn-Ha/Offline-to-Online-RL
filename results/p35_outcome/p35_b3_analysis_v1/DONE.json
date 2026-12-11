@@ -1,0 +1,27 @@
+{
+  "stages": [
+    100,
+    500,
+    1000
+  ],
+  "methods": [
+    "no_kl",
+    "fixed",
+    "support",
+    "advantage"
+  ],
+  "sample_sizes": [
+    2,
+    4,
+    8,
+    16
+  ],
+  "bootstrap_replicates": 10000,
+  "subsampling_replicates": 200,
+  "heldout_test_selection": true,
+  "conditional_bootstrap": true,
+  "independent_training_seed": false,
+  "multiple_comparison_adjustment": false,
+  "test_best_is_optimistic": true,
+  "new_rollouts": 0
+}

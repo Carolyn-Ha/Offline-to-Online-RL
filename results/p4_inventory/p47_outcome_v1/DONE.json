@@ -1,0 +1,23 @@
+{
+  "scenarios": 30,
+  "validation_sample_sizes": [
+    32,
+    128,
+    512
+  ],
+  "validation_horizon": 1375,
+  "candidate_betas": [
+    0.0,
+    0.5,
+    1.0,
+    2.0,
+    4.0,
+    8.0,
+    16.0
+  ],
+  "selection_before_exact_evaluation": true,
+  "oracle_budget_calibration": true,
+  "independent_sku_validation": false,
+  "confidence_method": "paired t LCB, Bonferroni",
+  "evaluation_rows": 540
+}

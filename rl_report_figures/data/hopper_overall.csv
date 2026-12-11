@@ -1,0 +1,13 @@
+split,method,reference,mean_gain,ci_low,ci_high,positive_seed_fraction,positive_row_fraction,n_eval_seeds,positive_cell_fraction
+test,advantage_matched,advantage_shuffled_matched,-0.74094,-1.934409,0.543064,0.4375,0.3,16,0.333333
+test,advantage_matched,fixed,-1.477349,-2.18677,-0.747952,0.1875,0.25,16,0.166667
+test,advantage_matched,support_matched,0.178328,-1.22592,1.515405,0.4375,0.333333,16,0.25
+test,fixed,no_kl,7.462022,5.950502,8.975847,1.0,0.716667,16,0.75
+test,support_matched,fixed,-1.655677,-2.888862,-0.512423,0.25,0.4,16,0.333333
+test,support_matched,support_shuffled_matched,-1.00934,-2.2267,0.209573,0.3125,0.383333,16,0.25
+validation,advantage_matched,advantage_shuffled_matched,-0.604913,-1.561365,0.343188,0.3125,0.35,16,0.25
+validation,advantage_matched,fixed,-0.235716,-0.982575,0.540505,0.5,0.283333,16,0.25
+validation,advantage_matched,support_matched,0.800657,-0.237627,1.983588,0.6875,0.566667,16,0.666667
+validation,fixed,no_kl,7.676211,6.512095,8.885388,1.0,0.75,16,0.75
+validation,support_matched,fixed,-1.036374,-2.152736,-0.114861,0.1875,0.316667,16,0.333333
+validation,support_matched,support_shuffled_matched,-0.902005,-1.769345,0.008286,0.25,0.383333,16,0.416667

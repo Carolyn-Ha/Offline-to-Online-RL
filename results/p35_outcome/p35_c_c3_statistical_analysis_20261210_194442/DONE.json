@@ -1,0 +1,13 @@
+{
+  "experiment_id": "P3.5-C-C3",
+  "evaluation_episodes": 11520,
+  "actor_updates": 4500,
+  "matched_updates": 3000,
+  "baseline_checks": 6000,
+  "paired_gains_reproduced": true,
+  "bootstrap_replicates": 20000,
+  "bootstrap_unit": "evaluation_seed",
+  "conditional_on_fixed_trajectories": true,
+  "independent_training_replications": false,
+  "multiplicity_adjusted": false
+}

@@ -1,0 +1,28 @@
+{
+  "rows": 120,
+  "n_sku": 10,
+  "sku_ids": [
+    "FOODS_3_570_TX_1_evaluation",
+    "FOODS_1_170_TX_3_evaluation",
+    "FOODS_3_300_WI_2_evaluation",
+    "FOODS_2_013_TX_1_evaluation",
+    "FOODS_3_389_WI_1_evaluation",
+    "FOODS_3_455_CA_4_evaluation",
+    "FOODS_3_178_TX_2_evaluation",
+    "FOODS_3_695_WI_2_evaluation",
+    "FOODS_3_589_WI_3_evaluation",
+    "FOODS_3_054_CA_3_evaluation"
+  ],
+  "history_lengths": [
+    1,
+    4
+  ],
+  "observation_errors": [
+    0.25,
+    0.5
+  ],
+  "evaluation": "exact sparse augmented MDP",
+  "source_sha256": "0861e0a2a7ce8d9ab7c1254c25a545a2e1b071c8fa549048c86f62d3fe60a4b9",
+  "original_p42_reproduction": true,
+  "negative_controls": true
+}

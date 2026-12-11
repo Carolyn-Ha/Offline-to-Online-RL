@@ -1,0 +1,22 @@
+{
+  "runs": 8,
+  "seeds": [
+    5,
+    6
+  ],
+  "arms": [
+    "no_kl",
+    "fixed"
+  ],
+  "warmup": [
+    0,
+    500
+  ],
+  "environment_steps": 10000,
+  "matched_updates": 9000,
+  "evaluation_frequency": 100,
+  "auc": "trapezoidal time average",
+  "paired_factorial_analysis": true,
+  "baseline_check": true,
+  "update_count_check": true
+}

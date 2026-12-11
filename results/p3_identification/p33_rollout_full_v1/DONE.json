@@ -1,0 +1,18 @@
+{
+  "rows": 279,
+  "episodes_per_stage": 20,
+  "sample_times": [
+    20,
+    60,
+    120,
+    240,
+    480
+  ],
+  "horizons": [
+    25,
+    100,
+    250
+  ],
+  "gamma": 0.99,
+  "continuation": "deterministic_student"
+}

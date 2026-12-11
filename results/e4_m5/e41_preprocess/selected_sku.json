@@ -1,0 +1,13 @@
+{
+  "id": "FOODS_3_570_TX_1_evaluation",
+  "item_id": "FOODS_3_570",
+  "dept_id": "FOODS_3",
+  "cat_id": "FOODS",
+  "store_id": "TX_1",
+  "state_id": "TX",
+  "mean_demand": 5.084,
+  "std_demand": 2.633048423405844,
+  "nonzero_rate": 0.988,
+  "q95": 9.0,
+  "selection_score": 0.10799999999999965
+}

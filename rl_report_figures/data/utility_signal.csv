@@ -1,0 +1,6 @@
+mode,scenarios,mean_utility_rmse,mean_score_rmse,mean_score_spearman,min_score_spearman
+assumed,24,0.0,0.0,0.668815,0.374014
+correct,24,0.0,0.0,1.0,1.0
+noise05,24,0.234692,0.17064,0.536129,0.366947
+noise10,24,0.469384,0.341281,0.442849,0.277809
+shuffled,24,0.660051,0.368776,0.104339,-0.089872

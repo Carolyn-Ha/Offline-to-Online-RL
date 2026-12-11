@@ -1,0 +1,21 @@
+{
+  "stages": [
+    100,
+    500,
+    1000
+  ],
+  "horizons": [
+    1,
+    5,
+    20,
+    50
+  ],
+  "episodes_verified": 7680,
+  "actor_updates_verified": 3000,
+  "reproduction_checks": 360,
+  "bootstrap_replicates": 10000,
+  "independent_training_seed": false,
+  "conditional_selection_inference": true,
+  "multiple_comparison_adjustment": false,
+  "new_rollouts": 0
+}

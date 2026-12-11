@@ -1,0 +1,11 @@
+{
+  "rows": 45,
+  "lead_time": 1,
+  "teacher_level": 14,
+  "student_level": 16,
+  "selection": "training-only base-stock search",
+  "training_bellman_residual": 2.5582497442231897,
+  "unrestricted_optimality_verified": false,
+  "budget_matching": true,
+  "lp_bounds": true
+}

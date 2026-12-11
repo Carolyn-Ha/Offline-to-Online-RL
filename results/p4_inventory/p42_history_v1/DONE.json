@@ -1,0 +1,14 @@
+{
+  "rows": 36,
+  "history_lengths": [
+    1,
+    2,
+    4,
+    6
+  ],
+  "evaluation": "exact sparse augmented MDP",
+  "reference_posterior": "student occupancy",
+  "p41_reproduction": true,
+  "negative_controls": true,
+  "lp_bound_check": true
+}

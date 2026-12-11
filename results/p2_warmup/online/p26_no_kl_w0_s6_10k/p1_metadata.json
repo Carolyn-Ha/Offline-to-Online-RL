@@ -1,0 +1,20 @@
+{
+  "hashes": {
+    "wrapper": "e6fde3e32be72f03c99aa1992ada791d4096fdf44f969e20d0df9f3af227bad6",
+    "base": "ea2260f4d9715ffe713d9cec0c79c6850e1f4855e70c3220465063ca91bb4d96",
+    "core": "c0f1494b0dcb0ce9da19b1e4ec651c5dc65edb61728d2193d772fc54a5849be8",
+    "scorer": "0fb53352832d3a890bad64f56b2be69fac9cbedb03e2faa5a1d710053183f2f7",
+    "cvae_source": "485732787a16f674eb4b824483a03d70c86069df163f48ff77880dfa7e1b7c55",
+    "teacher": "2df92d7fba1e107d6231085fa19fa7c10e6e6d0f944a8b81783986ef456a750c",
+    "cvae_model": "0c2eedb26474d2818154e0771d80d72359add52d73fe6326686005deadb5a45f",
+    "normalization": "cf32baa0dfc256c362887a800220a7f5a51c76d559d68c573abfc5ff62e94bcb",
+    "calibration": "ed26b2658f2a2eb6f85e57c89ab68a2011d83f4f90fca8c546243093ae7147fa"
+  },
+  "torch": "1.11.0+cu113",
+  "cuda_build": "11.3",
+  "gpu": "NVIDIA RTX A5000",
+  "latent_mc": 16,
+  "score": "negative_elbo",
+  "teacher_action": "deterministic",
+  "minimum_unique_states": 16
+}

@@ -1,0 +1,22 @@
+{
+  "source_configurations": 210,
+  "unique_scenarios": 30,
+  "uncertainty_sets": {
+    "correct": 2,
+    "moderate": 20,
+    "full_stress": 30
+  },
+  "beta_grid": [
+    0.0,
+    0.5,
+    1.0,
+    2.0,
+    4.0,
+    8.0,
+    16.0
+  ],
+  "uniform_reproduction": true,
+  "oracle_regret_check": true,
+  "evaluation": "retrospective oracle benchmark",
+  "independent_validation": false
+}

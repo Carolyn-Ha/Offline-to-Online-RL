@@ -1,0 +1,155 @@
+{
+  "mode": "snapshot",
+  "inputs": {
+    "estimator_roc": {
+      "path": "/mnt/data/rl_report_figures/data/estimator_roc.csv",
+      "source": "supplied logged summary (rounded where printed)",
+      "sha256": "fc12cb0264d5b3080c3c03d7af9a0c0cfc61153e8bfacb34f57529e7b3ba7dfd",
+      "rows": 4
+    },
+    "cvae_online": {
+      "path": "/mnt/data/rl_report_figures/data/cvae_online.csv",
+      "source": "supplied logged summary (rounded where printed)",
+      "sha256": "cacbd06e6a6068ee6f9dc0e3bcd5dd433d74a7db2296be4ae9a47e61d4e4e819",
+      "rows": 3
+    },
+    "hopper_overall": {
+      "path": "/mnt/data/rl_report_figures/data/hopper_overall.csv",
+      "source": "supplied logged summary (rounded where printed)",
+      "sha256": "bf0542519aa944345eb4df1b1cf56c3837bdff3d90258af68bd3fe28e932d3d1",
+      "rows": 12
+    },
+    "critic_subgroup": {
+      "path": "/mnt/data/rl_report_figures/data/critic_subgroup.csv",
+      "source": "supplied logged summary (rounded where printed)",
+      "sha256": "242b3a27a24343348fce5523b1a1d4641f5c7ede7f70bc7d625ddee878947d94",
+      "rows": 3
+    },
+    "critic_stage": {
+      "path": "/mnt/data/rl_report_figures/data/critic_stage.csv",
+      "source": "supplied logged summary (rounded where printed)",
+      "sha256": "b597de7440f13c99f86ed2c8ef12dedabb9a6d320fe681b7d42c6a911a904ed5",
+      "rows": 3
+    },
+    "opportunity": {
+      "path": "/mnt/data/rl_report_figures/data/opportunity.csv",
+      "source": "supplied logged summary (rounded where printed)",
+      "sha256": "24d627c38768989d95144896e4390ac676651f9cc6c571fcfe4a7d89fff64da3",
+      "rows": 3
+    },
+    "information": {
+      "path": "/mnt/data/rl_report_figures/data/information.csv",
+      "source": "supplied logged summary (rounded where printed)",
+      "sha256": "47a99a65bf1207f477016039321b0acaf81cf015534c2952dc157383384d2708",
+      "rows": 4
+    },
+    "certification_loss": {
+      "path": "/mnt/data/rl_report_figures/data/certification_loss.csv",
+      "source": "supplied logged summary (rounded where printed)",
+      "sha256": "eb770e009f1b11ffb5b4dc78d556a3ccbece1bece6b5ca11e7357fe7fe510571",
+      "rows": 3
+    },
+    "utility_robustness": {
+      "path": "/mnt/data/rl_report_figures/data/utility_robustness.csv",
+      "source": "supplied logged summary (rounded where printed)",
+      "sha256": "010ac5da64e38577dfc3b5f837dd3f5e17657125985b20e47d52b04611bdc288",
+      "rows": 30
+    },
+    "slack_performance": {
+      "path": "/mnt/data/rl_report_figures/data/slack_performance.csv",
+      "source": "supplied logged summary (rounded where printed)",
+      "sha256": "d338b064873f34a3d4f464e47aeaca58f970e453220de413ae8401ee096a8092",
+      "rows": 45
+    },
+    "slack_bootstrap": {
+      "path": "/mnt/data/rl_report_figures/data/slack_bootstrap.csv",
+      "source": "supplied logged summary (rounded where printed)",
+      "sha256": "523613b34595a7d042e8925b0479b2b342b58c633557f969e51e981038c98d19",
+      "rows": 60
+    },
+    "hopper_test_cells": {
+      "path": "/mnt/data/rl_report_figures/data/hopper_test_cells.csv",
+      "source": "supplied logged summary (rounded where printed)",
+      "sha256": "bef4a5e33425f02e4584378b5b16dde7546d207d63be566c4d40794c17ea1eff",
+      "rows": 72
+    },
+    "temporal": {
+      "path": "/mnt/data/rl_report_figures/data/temporal.csv",
+      "source": "supplied logged summary (rounded where printed)",
+      "sha256": "8abba14409ed872078b414f0c78ea639801a1a82d4a86b0c2dfd7c232e51c962",
+      "rows": 6
+    },
+    "warmup": {
+      "path": "/mnt/data/rl_report_figures/data/warmup.csv",
+      "source": "supplied logged summary (rounded where printed)",
+      "sha256": "b7c363afb050f7961ba218f0ac7688c1638cd9119b6ee4a3ce7bf4fca08e4e02",
+      "rows": 2
+    },
+    "history": {
+      "path": "/mnt/data/rl_report_figures/data/history.csv",
+      "source": "supplied logged summary (rounded where printed)",
+      "sha256": "f166b77aabdb22df5defe9f763de9c60410af05e372535dd9625f67a9eb3a666",
+      "rows": 2
+    },
+    "lead_time": {
+      "path": "/mnt/data/rl_report_figures/data/lead_time.csv",
+      "source": "supplied logged summary (rounded where printed)",
+      "sha256": "6f538eaef62be1cb919ed43990c4d902e0b7f6fba13ae683987628d14997961d",
+      "rows": 3
+    },
+    "budget_calibration": {
+      "path": "/mnt/data/rl_report_figures/data/budget_calibration.csv",
+      "source": "supplied logged summary (rounded where printed)",
+      "sha256": "0b5969ef3c82dd1e6eb46df924e8bade9053de315960726c6241a598bafbd9bf",
+      "rows": 3
+    },
+    "paired_sampling": {
+      "path": "/mnt/data/rl_report_figures/data/paired_sampling.csv",
+      "source": "supplied logged summary (rounded where printed)",
+      "sha256": "68ccd0831646f4ef55719f1dd59b60bca0fa27e73bd26df29a65613bab078526",
+      "rows": 2
+    },
+    "slack_failures": {
+      "path": "/mnt/data/rl_report_figures/data/slack_failures.csv",
+      "source": "supplied logged summary (rounded where printed)",
+      "sha256": "5638ad34f5559f042acf9196d109bff7126cda746d8f05003c2387b91983bad3",
+      "rows": 6
+    },
+    "selection_granularity": {
+      "path": "/mnt/data/rl_report_figures/data/selection_granularity.csv",
+      "source": "supplied logged summary (rounded where printed)",
+      "sha256": "14cd319daba02b2518c8f68c5240e2a02f4e0aafc5c6b14bb3b49adb700ab169",
+      "rows": 3
+    },
+    "selectivity_stress": {
+      "path": "/mnt/data/rl_report_figures/data/selectivity_stress.csv",
+      "source": "supplied logged summary (rounded where printed)",
+      "sha256": "6cbfb54203ffff63a7698e80028bc18ef5770be45121a195e1a504964326ecd8",
+      "rows": 2
+    },
+    "hopper_audit": {
+      "path": "/mnt/data/rl_report_figures/data/hopper_audit.csv",
+      "source": "supplied logged summary (rounded where printed)",
+      "sha256": "ad373557b7ae5916364a9d5423a7c7c3c433505f40a09ac50a28bd1b3c22dd31",
+      "rows": 3
+    },
+    "hopper_agreement": {
+      "path": "/mnt/data/rl_report_figures/data/hopper_agreement.csv",
+      "source": "supplied logged summary (rounded where printed)",
+      "sha256": "a9a5a122faa73aa24e562c383e2e7292317fa827dceb67c709f0852301175e6e",
+      "rows": 6
+    },
+    "utility_signal": {
+      "path": "/mnt/data/rl_report_figures/data/utility_signal.csv",
+      "source": "supplied logged summary (rounded where printed)",
+      "sha256": "3c33e5f34a19cf816b771beccc680ec08fbfced54416b90b89e1c9af39bb4edd",
+      "rows": 5
+    },
+    "slack_signal": {
+      "path": "/mnt/data/rl_report_figures/data/slack_signal.csv",
+      "source": "supplied logged summary (rounded where printed)",
+      "sha256": "02c593a32c206b52198f83d0ca7e9e5ced31bccbac87cd868adc65e30eb3ba18",
+      "rows": 5
+    }
+  }
+}

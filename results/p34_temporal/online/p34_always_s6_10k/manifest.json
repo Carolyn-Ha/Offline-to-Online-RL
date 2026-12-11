@@ -1,0 +1,20 @@
+{
+  "command": "online",
+  "name": "p34_always_s6_10k",
+  "seed": 6,
+  "eval_seed": 10006,
+  "episodes": 10,
+  "lam": 0.1,
+  "steps": 10000,
+  "eval_freq": 100,
+  "window_start": 0,
+  "window_end": 10000,
+  "batches": 20,
+  "holdout": 256,
+  "arm": "fixed",
+  "gate_run": "gate_s0",
+  "reference_run": null,
+  "source_sha256": "ea2260f4d9715ffe713d9cec0c79c6850e1f4855e70c3220465063ca91bb4d96",
+  "core_sha256": "c0f1494b0dcb0ce9da19b1e4ec651c5dc65edb61728d2193d772fc54a5849be8",
+  "torch": "1.11.0+cu113"
+}

@@ -1,0 +1,4 @@
+stage,episodes,updates,matched_updates,baseline_checks,max_error,errors_above_1e_minus_5
+100,3840,1500,1000,2000,2.6e-05,77
+500,3840,1500,1000,2000,1.2e-05,5
+1000,3840,1500,1000,2000,1.6e-05,22

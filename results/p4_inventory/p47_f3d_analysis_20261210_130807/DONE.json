@@ -1,0 +1,19 @@
+{
+  "experiment_id": "P4.7-F3-D",
+  "title": "Robustness to Utility Misspecification",
+  "date": "2026-12-10",
+  "compute_track": "CPU 2",
+  "status": "Completed",
+  "utility_modes": [
+    "correct",
+    "assumed",
+    "noise05",
+    "noise10",
+    "shuffled"
+  ],
+  "candidate_validation_records": 15120,
+  "selection_evaluation_records": 9720,
+  "joint_selection_records": 2160,
+  "signed_loss_decomposition_verified": true,
+  "finite_sample_safety_guaranteed": false
+}

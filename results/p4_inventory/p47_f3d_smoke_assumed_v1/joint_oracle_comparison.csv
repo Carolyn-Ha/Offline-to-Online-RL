@@ -1,0 +1,7 @@
+true_rho,assumed_rho,assumed_error,replicate,n_calibration,n_validation,method,selected_beta,fallback,true_saving_pct,true_budget_error_pct,test_saving_pct,test_budget_error_pct,true_overshoot,true_budget_violation,test_budget_violation,true_harmful,test_harmful,family,feasible_oracle_saving,oracle_to_selected_gap,mode
+0.9,0.9,0.25,0,512,128,nominal_joint,0.5,False,0.8451904502720264,2.233794073308664e-14,0.8103549799814537,-0.0811855483564141,False,False,False,False,False,nominal,4.355918449412034,3.5107279991400073,assumed
+0.9,0.9,0.25,0,512,128,empirical_joint,0.5,False,0.8451904502720264,2.233794073308664e-14,0.8103549799814537,-0.0811855483564141,False,False,False,False,False,empirical,4.348966665849214,3.5037762155771874,assumed
+0.9,0.9,0.75,0,512,128,nominal_joint,0.0,True,-2.2420138123099732e-14,6.254623405264258e-13,0.0,0.0,False,False,False,False,False,nominal,-2.2420138123099732e-14,0.0,assumed
+0.9,0.9,0.75,0,512,128,empirical_joint,0.0,True,-2.2420138123099732e-14,6.254623405264258e-13,0.0,0.0,False,False,False,False,False,empirical,-2.2420138123099732e-14,0.0,assumed
+0.98,0.98,0.75,0,512,128,nominal_joint,0.0,True,-2.4660524637116893e-13,4.0208293319556214e-13,0.0,0.0,False,False,False,False,False,nominal,-2.4660524637116893e-13,0.0,assumed
+0.98,0.98,0.75,0,512,128,empirical_joint,0.0,True,-2.4660524637116893e-13,4.0208293319556214e-13,0.0,0.0,False,False,False,False,False,empirical,-2.4660524637116893e-13,0.0,assumed

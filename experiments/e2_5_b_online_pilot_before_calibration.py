@@ -1,0 +1,438 @@
+"""Short online Cal-QL pilot with KL guidance."""
+
+import argparse
+import __main__
+import csv
+from pathlib import Path
+
+import numpy as np
+import torch
+from sklearn.neighbors import NearestNeighbors
+from algorithms.finetune import cal_ql as core
+
+__main__.Scalar = core.Scalar
+
+parser = argparse.ArgumentParser()
+parser.add_argument(
+    "--method",
+    choices=["no_kl", "fixed", "support", "advantage", "hybrid"],
+    required=True,
+)
+parser.add_argument("--seed", type=int, default=0)
+parser.add_argument("--steps", type=int, default=1000)
+parser.add_argument("--lambda-kl", type=float, default=0.1)
+parser.add_argument("--eval-freq", type=int, default=250)
+parser.add_argument("--eval-episodes", type=int, default=5)
+args = parser.parse_args()
+
+ROOT = Path("results/e2_5/online_pilot")
+ROOT.mkdir(parents=True, exist_ok=True)
+
+CKPT = Path(
+    "results/calql_100k/checkpoints/"
+    "Cal-QL-hopper-medium-v2-7290fbd7/"
+    "checkpoint_59999.pt"
+)
+assert CKPT.is_file(), CKPT
+assert args.steps > 0 and args.eval_freq > 0
+
+N_ONLINE = 128
+REF_N = 12000
+K = 10
+EPS = 1e-8
+
+TAG = f"{args.method}_seed{args.seed}_steps{args.steps}"
+EVAL_FILE = ROOT / f"{TAG}_evaluations.csv"
+DIAG_FILE = ROOT / f"{TAG}_guidance.csv"
+
+with EVAL_FILE.open("w", newline="") as f:
+    csv.writer(f).writerow([
+        "method", "seed", "online_step",
+        "mean_raw_return", "normalized_score",
+        "episode_return_std",
+    ])
+
+with DIAG_FILE.open("w", newline="") as f:
+    csv.writer(f).writerow([
+        "method", "seed", "online_step",
+        "mean_support_distance", "mean_kl",
+        "mean_weight", "mean_benefit_proxy",
+        "kl_q1", "kl_q2", "kl_q3", "kl_q4", "kl_q5",
+    ])
+
+# Build kNN from normalized offline data already loaded by CORL.
+original_load_data = core.ReplayBuffer.load_d4rl_dataset
+reference = {}
+
+def load_and_build_reference(self, data):
+    original_load_data(self, data)
+
+    rng = np.random.default_rng(42)
+    n = len(data["observations"])
+    idx = rng.choice(n, min(REF_N, n), replace=False)
+
+    features = np.column_stack((
+        data["observations"][idx],
+        data["actions"][idx],
+    )).astype(np.float32)
+
+    mu = features.mean(axis=0)
+    sd = features.std(axis=0) + 1e-3
+
+    nn = NearestNeighbors(
+        n_neighbors=K,
+        algorithm="auto",
+        n_jobs=1,
+    )
+    nn.fit((features - mu) / sd)
+
+    reference.update(nn=nn, mu=mu, sd=sd)
+    print(f"[support] fitted {len(features)} offline pairs",
+          flush=True)
+
+core.ReplayBuffer.load_d4rl_dataset = load_and_build_reference
+
+# Capture state-normalized evaluation environment.
+original_wrap = core.wrap_env
+wrapped_envs = []
+
+def wrap_capture(*a, **kw):
+    env = original_wrap(*a, **kw)
+    wrapped_envs.append(env)
+    return env
+
+core.wrap_env = wrap_capture
+
+# Disable remote W&B tracking.
+core.wandb_init = lambda cfg: core.wandb.init(mode="disabled")
+
+# Log evaluations.
+original_eval = core.eval_actor
+eval_counter = {"value": 0}
+
+def logged_eval(env, actor, device, n_episodes, seed):
+    returns, success = original_eval(
+        env, actor, device, n_episodes, seed
+    )
+
+    eval_counter["value"] += 1
+    step = eval_counter["value"] * args.eval_freq
+    score = float(
+        env.get_normalized_score(float(np.mean(returns))) * 100
+    )
+
+    with EVAL_FILE.open("a", newline="") as f:
+        csv.writer(f).writerow([
+            args.method, args.seed, step,
+            float(np.mean(returns)),
+            score, float(np.std(returns)),
+        ])
+
+    print(
+        f"[EVAL] step={step} score={score:.3f}",
+        flush=True,
+    )
+    return returns, success
+
+core.eval_actor = logged_eval
+
+# Restore the original Cal-QL state and frozen teacher.
+original_load_trainer = core.CalQL.load_state_dict
+
+def restore_checkpoint(self, state):
+    original_load_trainer(self, state)
+
+    # Rebind entropy optimizers to restored Scalar modules.
+    self.log_alpha = self.log_alpha.to(self._device)
+    self.log_alpha_prime = self.log_alpha_prime.to(self._device)
+
+    self.alpha_optimizer = torch.optim.Adam(
+        self.log_alpha.parameters(), lr=self.policy_lr
+    )
+    self.alpha_optimizer.load_state_dict(
+        state["sac_log_alpha_optim"]
+    )
+
+    self.alpha_prime_optimizer = torch.optim.Adam(
+        self.log_alpha_prime.parameters(), lr=self.qf_lr
+    )
+    self.alpha_prime_optimizer.load_state_dict(
+        state["cql_log_alpha_optim"]
+    )
+
+    self.teacher = core.TanhGaussianPolicy(
+        11, 3, 1.0
+    ).to(self._device)
+    self.teacher.load_state_dict(state["actor"])
+    self.teacher.eval()
+
+    for p in self.teacher.parameters():
+        p.requires_grad_(False)
+
+    self.pilot_step = 0
+
+    print(
+        f"[checkpoint] restored total_it={self.total_it}",
+        flush=True,
+    )
+
+    # Evaluate initial 60k student at online step zero.
+    scores, _ = original_eval(
+        wrapped_envs[1], self.actor,
+        str(self._device),
+        args.eval_episodes, args.seed,
+    )
+
+    baseline = float(
+        wrapped_envs[1].get_normalized_score(
+            float(np.mean(scores))
+        ) * 100
+    )
+
+    with EVAL_FILE.open("a", newline="") as f:
+        csv.writer(f).writerow([
+            args.method, args.seed, 0,
+            float(np.mean(scores)),
+            baseline, float(np.std(scores)),
+        ])
+
+    print(f"[BASELINE] score={baseline:.3f}", flush=True)
+
+core.CalQL.load_state_dict = restore_checkpoint
+
+
+def gaussian_params(actor, states):
+    output = actor.base_network(states)
+    mu, log_std = torch.split(
+        output, actor.action_dim, dim=-1
+    )
+    log_std = (
+        actor.log_std_multiplier() * log_std
+        + actor.log_std_offset()
+    )
+    dist = actor.tanh_gaussian
+    return mu, log_std.clamp(
+        dist.log_std_min, dist.log_std_max
+    )
+
+
+def forward_kl(teacher, student, states):
+    with torch.no_grad():
+        mu_t, log_t = gaussian_params(teacher, states)
+
+    mu_s, log_s = gaussian_params(student, states)
+
+    return (
+        log_s - log_t
+        + (
+            torch.exp(2 * log_t)
+            + (mu_t - mu_s).square()
+        ) / (2 * torch.exp(2 * log_s))
+        - 0.5
+    ).sum(dim=-1)
+
+
+def qmin(trainer, states, actions):
+    return torch.minimum(
+        trainer.critic_1(states, actions),
+        trainer.critic_2(states, actions),
+    )
+
+
+def compute_guidance(trainer, states):
+    # States are sampled from the online replay buffer.
+    with torch.no_grad():
+        a_teacher, _ = trainer.teacher(
+            states, deterministic=True
+        )
+        a_student, _ = trainer.actor(
+            states, deterministic=True
+        )
+
+        features = torch.cat(
+            (states, a_teacher), dim=-1
+        ).cpu().numpy().astype(np.float32)
+
+        features = (
+            features - reference["mu"]
+        ) / reference["sd"]
+
+        distances = reference["nn"].kneighbors(
+            features, return_distance=True
+        )[0].mean(axis=1)
+
+        d = torch.as_tensor(
+            distances,
+            dtype=states.dtype,
+            device=states.device,
+        )
+
+        benefit = (
+            qmin(trainer, states, a_teacher)
+            - qmin(trainer, states, a_student)
+        )
+
+        d_iqr = (
+            torch.quantile(d, 0.75)
+            - torch.quantile(d, 0.25)
+        ).clamp_min(EPS)
+
+        b_iqr = (
+            torch.quantile(benefit, 0.75)
+            - torch.quantile(benefit, 0.25)
+        ).clamp_min(EPS)
+
+        w_support = torch.sigmoid(
+            -(d - torch.median(d)) / d_iqr
+        )
+
+        w_advantage = torch.sigmoid(
+            benefit / b_iqr
+        )
+
+        if args.method == "fixed":
+            raw = torch.ones_like(d)
+        elif args.method == "support":
+            raw = w_support
+        elif args.method == "advantage":
+            raw = w_advantage
+        elif args.method == "hybrid":
+            raw = w_support * w_advantage
+        else:
+            raw = torch.zeros_like(d)
+
+        if args.method == "no_kl":
+            weights = raw
+        else:
+            weights = raw / raw.mean().clamp_min(EPS)
+
+    return weights, d, benefit
+
+
+# Identify the online half of each mixed Cal-QL batch.
+original_train = core.CalQL.train
+
+def patched_train(self, batch):
+    self.pilot_step += 1
+    self.online_states_for_guide = (
+        batch[0][-N_ONLINE:].detach()
+    )
+    return original_train(self, batch)
+
+core.CalQL.train = patched_train
+
+# Add KL to the existing actor loss only.
+original_policy_loss = core.CalQL._policy_loss
+
+def guided_policy_loss(
+    self, observations, actions, new_actions, alpha, log_pi
+):
+    loss = original_policy_loss(
+        self, observations, actions,
+        new_actions, alpha, log_pi
+    )
+
+    log_now = (
+        self.pilot_step == 1
+        or self.pilot_step % args.eval_freq == 0
+    )
+
+    if args.method == "no_kl" and not log_now:
+        return loss
+
+    online_states = self.online_states_for_guide
+    w, d, benefit = compute_guidance(
+        self, online_states
+    )
+
+    kl = forward_kl(
+        self.teacher, self.actor, online_states
+    )
+
+    if args.method == "no_kl":
+        total_loss = loss
+    else:
+        total_loss = (
+            loss + args.lambda_kl * (w * kl).mean()
+        )
+
+    if log_now:
+        cuts = torch.quantile(
+            d,
+            torch.tensor(
+                [0, .2, .4, .6, .8, 1.],
+                device=d.device,
+            ),
+        )
+        quantile_kl = []
+
+        for i in range(5):
+            mask = (
+                (d >= cuts[i])
+                & (
+                    (d <= cuts[i + 1])
+                    if i == 4
+                    else (d < cuts[i + 1])
+                )
+            )
+            quantile_kl.append(
+                float(kl[mask].mean().detach())
+                if mask.any()
+                else float("nan")
+            )
+
+        with DIAG_FILE.open("a", newline="") as f:
+            csv.writer(f).writerow([
+                args.method,
+                args.seed,
+                self.pilot_step,
+                float(d.mean()),
+                float(kl.mean().detach()),
+                float(w.mean()),
+                float(benefit.mean()),
+                *quantile_kl,
+            ])
+
+    return total_loss
+
+core.CalQL._policy_loss = guided_policy_loss
+
+# Configure original CORL online fine-tuning.
+config = core.TrainConfig()
+config.env = "hopper-medium-v2"
+config.device = (
+    "cuda" if torch.cuda.is_available() else "cpu"
+)
+config.seed = args.seed
+config.eval_seed = args.seed
+config.offline_iterations = 0
+config.online_iterations = args.steps
+config.eval_freq = args.eval_freq
+config.n_episodes = args.eval_episodes
+config.batch_size = 256
+config.mixing_ratio = 0.5
+config.buffer_size = 1_050_000
+config.load_model = str(CKPT)
+config.checkpoints_path = None
+config.normalize = True
+config.normalize_reward = False
+config.bc_steps = 0
+config.cql_alpha_online = 10.0
+config.name = f"E2.5-B-{TAG}"
+
+print(
+    f"[RUN] {TAG}, device={config.device}",
+    flush=True,
+)
+
+# Our arguments were already parsed by argparse.
+# Prevent the Pyrallis wrapper from parsing them again.
+import sys
+sys.argv = [sys.argv[0]]
+
+core.train.__wrapped__(config)
+
+print(
+    f"[DONE] {TAG}",
+    flush=True,
+)

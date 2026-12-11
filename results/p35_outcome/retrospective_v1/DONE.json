@@ -1,0 +1,29 @@
+{
+  "source_rollouts": 6000,
+  "candidate_rollouts": 2400,
+  "stages": [
+    100,
+    500,
+    1000
+  ],
+  "batches_per_stage": 20,
+  "candidate_methods": [
+    "fixed",
+    "no_kl",
+    "support",
+    "advantage"
+  ],
+  "validation_sizes": [
+    2,
+    3,
+    5
+  ],
+  "test_size": 5,
+  "selection_records": 15120,
+  "fallback": "fixed",
+  "alpha": 0.05,
+  "validation_test_disjoint": true,
+  "retrospective": true,
+  "independent_confirmation": false,
+  "online_algorithm_tested": false
+}
